@@ -1,450 +1,620 @@
-/* KaZzak моггает confused — интерактив, тема и язык */
+/* KaZzak моггает confused — тексты RU/EN, тема, свидетели, милометр, записки, финал */
 (() => {
   'use strict';
 
   const root = document.documentElement;
-  root.classList.add('js');
-
-  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const fineMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const isReduced = () => reduceMQ.matches;
-
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-  const rand = (a, b) => a + Math.random() * (b - a);
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const fineMQ = matchMedia('(hover: hover) and (pointer: fine)');
+  const calm = () => reduceMQ.matches;
   const store = {
-    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* приватный режим */ } }
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* приватный режим */ } }
   };
 
-  /* =========================================================
-     Тексты на двух языках.
-     Главная фраза «KaZzak моггает confused» не переводится.
-     ========================================================= */
-  const NB = ' ';
+  /* ---------------------------------------------------------
+     Тексты. Главная фраза «KaZzak моггает confused» не переводится.
+     --------------------------------------------------------- */
   const I18N = {
     ru: {
-      'meta.desc': 'Розовая мини-страничка с котиками, сердечками и самой важной новостью дня: KaZzak моггает confused.',
-      skip: 'Перейти к содержимому',
-      'nav.aria': 'Основная навигация',
-      'nav.home': 'Главная',
+      'meta.title': 'KaZzak моггает confused',
+      'meta.desc': 'Официальное заявление: KaZzak моггает confused. Подтверждено тремя свидетелями — котом, зайчихой и моти.',
+      'skip': 'Перейти к содержимому',
+      'brand.label': 'KaZzak — в начало страницы',
+      'nav.label': 'Разделы',
+      'nav.witnesses': 'Свидетели',
       'nav.cute': 'Милота',
-      'nav.mood': 'Настроение',
+      'nav.notes': 'Записки',
+      'nav.final': 'Финал',
+      'pet': 'Обнять котика',
       'theme.label': 'Тёмная тема',
-      'lang.label': 'Язык: русский. Switch to English',
-      'hug.btn': 'обнять котика',
-      'hug.aria': 'Обнять котика',
-      'hero.badge': 'официальное милое заявление',
-      'hero.lead': 'Факт подтверждён тремя котиками, одним зайчиком и облачком, которое случайно пролетало мимо. Спорить бесполезно' + NB + '— можно только умиляться.',
-      'hero.cta': 'Осыпать сердечками',
-      'hero.more': 'Измерить милоту',
-      'chips.aria': 'Краткая сводка',
-      'chips.1': '100% пушистости',
-      'chips.2': '0 грусти',
-      'chips.3': '∞ обнимашек',
-      'cute.eyebrow': 'лаборатория пушистости',
-      'cute.title': 'Уровень милоты',
-      'cute.text': 'Мы подключили милометр к ближайшему котику. Прибор слегка дымится от умиления, но держится.',
-      'meter.title': 'Милометр 3000',
-      'meter.scaleAria': 'Деления шкалы',
-      'meter.btn': 'Перемерить милоту',
-      'meter.init': 'Калибруем пушистость…',
-      'meter.measuring': 'Измеряем… котик, не шевелись!',
-      'level.0': 'чуть-чуть',
-      'level.1': 'мило',
-      'level.2': 'очень мило',
-      'level.3': 'опасно мило',
-      'bunny.title': 'Зайка-контролёр',
-      'bunny.hint': 'Наведи на меня или выбери клавишей Tab' + NB + '— я улыбнусь.',
-      'fact.1': 'Ушки: 2 шт., одно слушает, второе отдыхает',
-      'fact.2': 'Блёсток на квадратный сантиметр: очень много',
-      'fact.3': 'Рабочий график: с утра до обнимашек',
-      'mood.eyebrow': 'почта от моти',
-      'mood.title': 'Настроение дня',
-      'mood.text': 'Моти' + NB + '— круглое существо с листочком на макушке' + NB + '— хранит целую коробку записочек. Вытягивай сколько хочешь.',
-      'msg.title': 'Записочка от моти',
-      'msg.init': 'Нажми на кнопку' + NB + '— и моти достанет для тебя тёплую записочку.',
-      'msg.btn': 'Вытянуть записочку',
-      'msg.count': 'прочитано записочек: {n}',
-      'forecast.aria': 'Прогноз настроения',
-      'f1.t': 'Утро',
-      'f1.p': 'Облачно, местами прояснения в форме котиков.',
-      'f2.t': 'День',
-      'f2.p': 'Ожидаются сильные обнимашки, ветер северо-пушистый.',
-      'f3.t': 'Вечер',
-      'f3.p': 'Плед, какао и стопроцентная вероятность уюта.',
-      'final.title': 'Будь мягким, как котик, и уверенным, как KaZzak',
-      'final.text': 'Пусть день будет тёплым, чай' + NB + '— вкусным, а сердечек' + NB + '— больше, чем помещается на экране. Проверим?',
-      'final.btn': 'Ещё сердечек!',
-      'footer.before': 'Сделано с',
-      'footer.love': 'любовью',
-      'footer.after': ', сахарной ватой и одним очень серьёзным котиком · 2026',
-      'footer.top': 'Наверх',
-      'hug.count': '(обнимашек: {n})',
-      'theme.toDark': 'Включена тёмная тема. Котики пошли спать.',
-      'theme.toLight': 'Включена светлая тема. Котики проснулись!',
-      bubble: ['мур! это правда', 'моггает, да-да', 'погладь меня', 'я тут главный котик', 'мяу = «согласен»', 'ещё сердечек?'],
-      hugs: [
-        'Котик обнят! Мурчание включено на максимум.',
-        'Обнимашка засчитана. Котик машет лапкой.',
-        'Котик говорит «мур»' + NB + '— это значит «ещё».',
-        'Ещё одна обнимашка! Котик уже розовеет.',
-        'Котик официально признан самым обнятым котиком дня.'
+      'lang.label': 'Язык',
+      'menu.label': 'Меню',
+
+      'hero.badge': 'Официальное заявление',
+      'hero.lead': 'Новость подтверждена тремя свидетелями с подоконника: котом, зайчихой и моти. Спорить бесполезно — можно только поставить подпись.',
+      'hero.cta': 'Подтвердить новость',
+      'hero.more': 'Кто свидетели',
+      'confirm.none': 'Подтверждений пока нет. Будь первым.',
+      'confirm.count': 'Подтверждений от тебя: {n}. Свидетели довольны.',
+      'stamp': 'Подтверждено',
+      'scene.label': 'Свидетели на подоконнике: кот Рыжий, зайчиха Пуговка и Моти',
+      'scene.hint': 'Свидетелей можно нажимать — каждый отвечает по-своему.',
+      'actor.cat': 'Погладить Рыжего',
+      'actor.pugovka': 'Окликнуть Пуговку',
+      'actor.mochi': 'Разбудить Моти',
+      'actor.yarn': 'Покатить клубок',
+      'now.label': 'Сейчас:',
+      'now.morning': 'Пуговка переписывает новость в блокнот. Уже третий раз.',
+      'now.day': 'Рыжий занял солнечный квадрат и не двигается.',
+      'now.evening': 'Моти проснулся к чаю, услышал новость и одобрил.',
+      'now.night': 'Все спят. Новость остаётся в силе.',
+      'say.cat': ['Мрр. Подтверждаю.', 'KaZzak моггает confused. Я видел.', 'Продолжай гладить, это часть процедуры.', 'Мрр. Сомнений нет.'],
+      'say.pugovka': ['Ой! Я как раз записывала новость.', 'Пункт «подтвердить» — выполнено!', 'Я всё зафиксировала. Три раза.', 'Подпись свидетеля поставлена!'],
+      'say.mochi': ['…подтверждаю… ещё пять минут…', 'Мм? KaZzak опять моггает? Хорошо.', 'Хррр… печенье… подтверждаю…', 'Я не сплю. Я свидетельствую с закрытыми глазами.'],
+      'say.yarn': ['Я не смотрю на клубок. Я на новость смотрю.', 'Клубок укатился. Новость осталась.'],
+      'toast.pet': 'Котик обнят и мурчит наверху страницы.',
+
+      'wi.eyebrow': 'Свидетели',
+      'wi.title': 'Трое видели всё своими глазами',
+      'wi.lede': 'Каждый дал показания. Нажми на портрет, чтобы задать свидетелю вопрос.',
+      'name.cat': 'Рыжий',
+      'name.pugovka': 'Пуговка',
+      'name.mochi': 'Моти',
+      'facts.whereM': 'Где был',
+      'facts.whereF': 'Где была',
+      'facts.sign': 'Примета',
+      'card.cat.btn': 'Погладить',
+      'card.cat.role': 'Свидетель №1 · кот',
+      'card.cat.quote': '«Видел лично. KaZzak даже не старался».',
+      'card.cat.where': 'в солнечном квадрате на подоконнике',
+      'card.cat.sign': 'надорванное ухо и зелёный платок',
+      'card.pugovka.btn': 'Окликнуть',
+      'card.pugovka.role': 'Свидетель №2 · зайчиха',
+      'card.pugovka.quote': '«Записала в список: KaZzak моггает confused. Пункт выполнен».',
+      'card.pugovka.where': 'у кружки, с планшетом и карандашом',
+      'card.pugovka.sign': 'жёлтый сарафан с одной большой пуговицей',
+      'card.mochi.btn': 'Разбудить',
+      'card.mochi.role': 'Свидетель №3 · моти',
+      'card.mochi.quote': '«Проснулся ради такого. Подтверждаю и сплю дальше».',
+      'card.mochi.where': 'на жёлтой подушке, почти спал',
+      'card.mochi.sign': 'листик вместо шапки',
+
+      'cu.eyebrow': 'Уровень милоты',
+      'cu.title': 'Насколько это мило?',
+      'cu.lede': 'Милометр измеряет новость «KaZzak моггает confused». Прибор честный, но слегка влюблённый.',
+      'lv.0': 'мило',
+      'lv.1': 'очень мило',
+      'lv.2': 'опасно мило',
+      'lv.3': 'зашкаливает',
+      'lv.none': 'ещё не измеряли',
+      'cu.btn': 'Измерить милоту',
+      'cu.busy': 'Измеряем…',
+      'cu.again': 'Измерить ещё раз',
+      'cu.hint': 'Нажми «Измерить милоту», и прибор покажет результат.',
+      'verdict.1': 'Очень мило. Свидетели переглянулись и кивнули.',
+      'verdict.2': 'Опасно мило. Рекомендуется смотреть маленькими порциями.',
+      'verdict.3': 'Зашкаливает. Прибор покраснел, Пуговка записала рекорд.',
+      'st.witnesses': 'свидетеля подтвердили',
+      'st.confirm': 'подтверждений от гостей',
+      'st.doubts': 'сомнений',
+
+      'no.eyebrow': 'Записки',
+      'no.title': 'Тёплое слово от свидетелей',
+      'no.lede': 'Каждый раз — новая записка. Повторов подряд не бывает.',
+      'no.from': 'От кого',
+      'no.box': 'Ящик для записок',
+      'no.placeholder': 'Здесь появится записка. Нажми «Получить записку».',
+      'no.w.cat': 'коротко и по делу',
+      'no.w.pugovka': 'списками и с заботой',
+      'no.w.mochi': 'сонно, но мудро',
+      'no.btn': 'Получить записку',
+      'no.count': 'Прочитано: {n} из {total}',
+      'no.all': 'Прочитаны все {total}. Дальше по второму кругу.',
+      'notes.cat': [
+        'Если не понимаешь, что делать, — сначала сядь. Я так решаю почти всё.',
+        'Солнце переходит по полу медленно. Тебе тоже можно не торопиться.',
+        'Я посмотрел на тебя сегодня и одобрил. Это редкость.',
+        'Сделай одну маленькую вещь. Потом похвали себя, как будто поймал муху.',
+        'Вдох. Выдох. Медленно моргни. Сработало? У меня всегда работает.',
+        'Ты сегодня тоже немножко моггаешь. Я заметил.'
       ],
-      status: {
-        2: ['Очень мило. Котик одобрительно щурится.', 'Очень мило! Зайка уже записывает в блокнотик.'],
-        3: ['Опасно мило! Смотреть только через розовые очки.', 'Опасно мило. Прибор просит перерыв на обнимашки.', 'Опасно мило! Рядом замечено скопление сердечек.'],
-        max: ['Шкала закончилась, дальше только обнимашки.']
-      },
-      messages: [
-        'Сегодня ты официально заслуживаешь печеньку. Даже две печеньки.',
-        'Котик посмотрел на тебя и медленно моргнул. Это высшая кошачья награда.',
-        'Твоя улыбка подзаряжает солнышко. Оно просило передать спасибо.',
-        'Новость часа: KaZzak моггает confused, а ты сегодня просто солнышко.',
-        'Зайка всё проверил: твоя крутость превышает норму в семь раз.',
-        'Если стало грустно' + NB + '— представь хомячка, который пытается зевнуть. Вот, уже лучше.',
-        'Облачко за окном сделано в форме сердечка специально для тебя. Ну, почти.',
-        'Ты как хороший вай-фай: рядом с тобой всем становится спокойнее.',
-        'Моти шепчет: попей водички и потянись. Это приказ, но очень мягкий.',
-        'Отличный день, чтобы быть немножко смешным и очень милым.',
-        'Вселенная поставила тебе лайк. И сердечко. И стикер с котиком.',
-        'Кто-то прямо сейчас улыбается, вспоминая тебя.',
-        'Внимание: обнаружен избыток очаровательности. Ничего не трогайте, так задумано.',
-        'Котик занял твоё место на диване. По-кошачьи это значит «люблю».',
-        'Сегодня можно не быть идеальным. Достаточно быть уютным.'
-      ]
+      'notes.pugovka': [
+        'Я составила тебе список: 1. Попить воды. 2. Всё. Список выполнимый!',
+        'Когда я путаюсь, записываю всё на листок, и в голове становится просторно. Попробуй.',
+        'Пункт «быть идеальной» я вычеркнула. Тебе советую тоже.',
+        'Сегодня сделано больше, чем кажется. Я считала.',
+        'Если что-то потерялось — оно найдётся. Я нашла даже вторую варежку.',
+        'Не обязательно знать весь план. Достаточно следующего шага.'
+      ],
+      'notes.mochi': [
+        'Отдых — это не награда. Это часть плана. Хррр.',
+        'Всё, что можно сделать потом, можно сделать потом.',
+        'Чай вкуснее, если пить его не торопясь. Проверено.',
+        'Я поспал и подумал: ты справляешься. Потом снова поспал.',
+        'Плед, чашка, тихий вечер. Остальное подождёт.',
+        'Если день не задался — завтра будет новый. Я видел много завтр.'
+      ],
+
+      'fi.eyebrow': 'Финал',
+      'fi.title': 'Пусть так будет всегда',
+      'fi.wish': 'Пусть у KaZzak всё получается без усилий, а у confused будет хороший день, тёплый чай и кто-нибудь рядом. Свидетели расходятся по подушкам.',
+      'fi.btn': 'Поставить лапку',
+      'fi.count0': 'Пока ни одной лапки.',
+      'fi.count': 'Лапок поставлено: {n}. Рыжий доволен.',
+
+      'ft.line': 'нарисовано вручную, без картинок из интернета.',
+      'ft.top': 'Наверх'
     },
+
     en: {
-      'meta.desc': 'A pink little page with kittens, hearts and the most important news of the day: KaZzak моггает confused.',
-      skip: 'Skip to content',
-      'nav.aria': 'Main navigation',
-      'nav.home': 'Home',
+      'meta.title': 'KaZzak моггает confused',
+      'meta.desc': 'Official statement: KaZzak моггает confused. Confirmed by three witnesses — a cat, a bunny and a mochi.',
+      'skip': 'Skip to content',
+      'brand.label': 'KaZzak — back to top',
+      'nav.label': 'Sections',
+      'nav.witnesses': 'Witnesses',
       'nav.cute': 'Cuteness',
-      'nav.mood': 'Mood',
+      'nav.notes': 'Notes',
+      'nav.final': 'Finale',
+      'pet': 'Hug the kitty',
       'theme.label': 'Dark theme',
-      'lang.label': 'Language: English. Переключить на русский',
-      'hug.btn': 'hug the kitty',
-      'hug.aria': 'Hug the kitty',
-      'hero.badge': 'official cute announcement',
-      'hero.lead': 'Confirmed by three kittens, one bunny and a little cloud that happened to float by. Arguing is pointless' + NB + '— you can only go “aww”.',
-      'hero.cta': 'Shower with hearts',
-      'hero.more': 'Measure the cuteness',
-      'chips.aria': 'Quick summary',
-      'chips.1': '100% fluff',
-      'chips.2': '0 sadness',
-      'chips.3': '∞ hugs',
-      'cute.eyebrow': 'fluffiness lab',
-      'cute.title': 'Cuteness level',
-      'cute.text': 'We plugged the cute-o-meter into the nearest kitten. It is smoking a little from all the aww, but holding up.',
-      'meter.title': 'Cute-o-meter 3000',
-      'meter.scaleAria': 'Scale marks',
-      'meter.btn': 'Measure again',
-      'meter.init': 'Calibrating the fluff…',
-      'meter.measuring': 'Measuring… kitty, hold still!',
-      'level.0': 'a tiny bit',
-      'level.1': 'cute',
-      'level.2': 'very cute',
-      'level.3': 'dangerously cute',
-      'bunny.title': 'Bunny inspector',
-      'bunny.hint': 'Hover over me or reach me with Tab' + NB + '— I’ll smile.',
-      'fact.1': 'Ears: 2, one is listening, the other is resting',
-      'fact.2': 'Sparkles per square centimetre: a whole lot',
-      'fact.3': 'Working hours: from morning until hugs',
-      'mood.eyebrow': 'mochi mail',
-      'mood.title': 'Mood of the day',
-      'mood.text': 'Mochi' + NB + '— a round creature with a leaf on top' + NB + '— keeps a whole box of little notes. Pull out as many as you like.',
-      'msg.title': 'A note from Mochi',
-      'msg.init': 'Press the button' + NB + '— and Mochi will pull out a warm little note just for you.',
-      'msg.btn': 'Pull out a note',
-      'msg.count': 'notes read: {n}',
-      'forecast.aria': 'Mood forecast',
-      'f1.t': 'Morning',
-      'f1.p': 'Cloudy, with kitten-shaped sunny spells.',
-      'f2.t': 'Afternoon',
-      'f2.p': 'Strong hugs expected, wind from the fluffy north.',
-      'f3.t': 'Evening',
-      'f3.p': 'A blanket, cocoa and a 100% chance of cosiness.',
-      'final.title': 'Be soft like a kitten and confident like KaZzak',
-      'final.text': 'May your day be warm, your tea tasty, and your hearts more than the screen can hold. Shall we check?',
-      'final.btn': 'More hearts!',
-      'footer.before': 'Made with',
-      'footer.love': 'love',
-      'footer.after': ', cotton candy and one very serious kitten · 2026',
-      'footer.top': 'Back to top',
-      'hug.count': '(hugs: {n})',
-      'theme.toDark': 'Dark theme on. The kittens went to sleep.',
-      'theme.toLight': 'Light theme on. The kittens woke up!',
-      bubble: ['purr! it’s true', 'mogging, yes yes', 'pet me', 'I’m the head kitty', 'meow = “agreed”', 'more hearts?'],
-      hugs: [
-        'Kitty hugged! Purring set to maximum.',
-        'Hug counted. Kitty is waving a paw.',
-        'Kitty says “purr”' + NB + '— that means “more”.',
-        'Another hug! Kitty is turning pink.',
-        'Kitty is officially the most hugged kitty of the day.'
+      'lang.label': 'Language',
+      'menu.label': 'Menu',
+
+      'hero.badge': 'Official statement',
+      'hero.lead': 'The news is confirmed by three witnesses from the windowsill: a cat, a bunny and a mochi. No point arguing — you can only add your signature.',
+      'hero.cta': 'Confirm the news',
+      'hero.more': 'Who are the witnesses',
+      'confirm.none': 'No confirmations yet. Be the first.',
+      'confirm.count': 'Your confirmations: {n}. The witnesses are pleased.',
+      'stamp': 'Confirmed',
+      'scene.label': 'Witnesses on the windowsill: Ginger the cat, Button the bunny and Mochi',
+      'scene.hint': 'Tap the witnesses — each one answers in their own way.',
+      'actor.cat': 'Pet Ginger',
+      'actor.pugovka': 'Say hi to Button',
+      'actor.mochi': 'Wake Mochi up',
+      'actor.yarn': 'Roll the yarn',
+      'now.label': 'Right now:',
+      'now.morning': 'Button is copying the news into her notebook. Third time already.',
+      'now.day': 'Ginger has claimed the square of sunshine and isn’t moving.',
+      'now.evening': 'Mochi woke up for tea, heard the news and approved.',
+      'now.night': 'Everyone’s asleep. The news still stands.',
+      'say.cat': ['Prrr. Confirmed.', 'KaZzak моггает confused. I saw it.', 'Keep petting, it’s part of the procedure.', 'Prrr. No doubts.'],
+      'say.pugovka': ['Oh! I was just writing down the news.', 'Item “confirm” — done!', 'I recorded everything. Three times.', 'Witness signature added!'],
+      'say.mochi': ['…confirmed… five more minutes…', 'Mm? KaZzak is mogging again? Good.', 'Zzz… biscuit… confirmed…', 'I’m not asleep. I’m witnessing with my eyes closed.'],
+      'say.yarn': ['I’m not looking at the yarn. I’m looking at the news.', 'The yarn rolled away. The news stayed.'],
+      'toast.pet': 'The kitty got a hug and is purring at the top of the page.',
+
+      'wi.eyebrow': 'Witnesses',
+      'wi.title': 'Three of them saw it all',
+      'wi.lede': 'Each one gave a statement. Tap a portrait to ask a witness a question.',
+      'name.cat': 'Ginger',
+      'name.pugovka': 'Button',
+      'name.mochi': 'Mochi',
+      'facts.whereM': 'Seen at',
+      'facts.whereF': 'Seen at',
+      'facts.sign': 'Look for',
+      'card.cat.btn': 'Pet',
+      'card.cat.role': 'Witness #1 · cat',
+      'card.cat.quote': '“Saw it myself. KaZzak didn’t even try.”',
+      'card.cat.where': 'the square of sunshine on the sill',
+      'card.cat.sign': 'a nicked ear and a green scarf',
+      'card.pugovka.btn': 'Say hi',
+      'card.pugovka.role': 'Witness #2 · bunny',
+      'card.pugovka.quote': '“Added to my list: KaZzak моггает confused. Item done.”',
+      'card.pugovka.where': 'by the mug, with a clipboard and a pencil',
+      'card.pugovka.sign': 'a yellow pinafore with one big button',
+      'card.mochi.btn': 'Wake up',
+      'card.mochi.role': 'Witness #3 · mochi',
+      'card.mochi.quote': '“Woke up for this. Confirmed, going back to sleep.”',
+      'card.mochi.where': 'the yellow cushion, nearly asleep',
+      'card.mochi.sign': 'a leaf instead of a hat',
+
+      'cu.eyebrow': 'Cuteness level',
+      'cu.title': 'How cute is it?',
+      'cu.lede': 'The cute-o-meter measures the news “KaZzak моггает confused”. The device is honest, but slightly in love.',
+      'lv.0': 'cute',
+      'lv.1': 'very cute',
+      'lv.2': 'dangerously cute',
+      'lv.3': 'off the charts',
+      'lv.none': 'not measured yet',
+      'cu.btn': 'Measure the cuteness',
+      'cu.busy': 'Measuring…',
+      'cu.again': 'Measure again',
+      'cu.hint': 'Press “Measure the cuteness” and the device will show the result.',
+      'verdict.1': 'Very cute. The witnesses looked at each other and nodded.',
+      'verdict.2': 'Dangerously cute. Best viewed in small portions.',
+      'verdict.3': 'Off the charts. The device blushed, and Button wrote down a new record.',
+      'st.witnesses': 'witnesses confirmed',
+      'st.confirm': 'confirmations from guests',
+      'st.doubts': 'doubts',
+
+      'no.eyebrow': 'Notes',
+      'no.title': 'A kind word from the witnesses',
+      'no.lede': 'A new note every time. Never the same one twice in a row.',
+      'no.from': 'From',
+      'no.box': 'The note box',
+      'no.placeholder': 'A note will appear here. Press “Get a note”.',
+      'no.w.cat': 'short and to the point',
+      'no.w.pugovka': 'in lists, with care',
+      'no.w.mochi': 'sleepy but wise',
+      'no.btn': 'Get a note',
+      'no.count': 'Read: {n} of {total}',
+      'no.all': 'All {total} read. Starting the second round.',
+      'notes.cat': [
+        'If you don’t know what to do, sit down first. That’s how I solve almost everything.',
+        'Sunlight crosses the floor slowly. You’re allowed to take your time too.',
+        'I looked at you today and approved. That’s rare.',
+        'Do one small thing. Then praise yourself like you just caught a fly.',
+        'Breathe in. Breathe out. Blink slowly. Did it work? It always works for me.',
+        'You’re mogging a little today too. I noticed.'
       ],
-      status: {
-        2: ['Very cute. Kitty squints approvingly.', 'Very cute! Bunny is already taking notes.'],
-        3: ['Dangerously cute! Look only through pink glasses.', 'Dangerously cute. The device asks for a hug break.', 'Dangerously cute! A cluster of hearts spotted nearby.'],
-        max: ['The scale ran out, only hugs from here on.']
-      },
-      messages: [
-        'Today you officially deserve a cookie. Two cookies, even.',
-        'A kitten looked at you and slowly blinked. That’s the highest cat award.',
-        'Your smile recharges the sun. It asked us to say thank you.',
-        'Breaking news: KaZzak моггает confused, and you are simply sunshine today.',
-        'Bunny double-checked: your coolness is seven times above normal.',
-        'Feeling sad? Picture a hamster trying to yawn. See, better already.',
-        'The cloud outside was shaped like a heart just for you. Well, almost.',
-        'You’re like good Wi-Fi: everyone feels calmer near you.',
-        'Mochi whispers: drink some water and stretch. It’s an order, but a very soft one.',
-        'A great day to be a little bit silly and very cute.',
-        'The universe liked your post. And added a heart. And a kitten sticker.',
-        'Somebody is smiling right now, thinking of you.',
-        'Warning: excess charm detected. Don’t touch anything, it’s meant to be.',
-        'The kitten took your spot on the sofa. In cat language that means “love you”.',
-        'You don’t have to be perfect today. Being cosy is enough.'
-      ]
+      'notes.pugovka': [
+        'I made you a list: 1. Drink some water. 2. That’s it. Very doable!',
+        'When I get muddled, I write everything on a sheet of paper and my head clears up. Try it.',
+        'I crossed out “be perfect”. I suggest you do the same.',
+        'More got done today than it seems. I counted.',
+        'If something is lost, it will turn up. I even found my other mitten.',
+        'You don’t need the whole plan. Just the next step.'
+      ],
+      'notes.mochi': [
+        'Rest isn’t a reward. It’s part of the plan. Zzz.',
+        'Anything that can be done later can be done later.',
+        'Tea tastes better when you drink it slowly. I checked.',
+        'I had a nap and thought: you’re doing fine. Then I had another nap.',
+        'A blanket, a mug, a quiet evening. The rest can wait.',
+        'If today didn’t work out, there’s a new one tomorrow. I’ve seen lots of tomorrows.'
+      ],
+
+      'fi.eyebrow': 'Finale',
+      'fi.title': 'May it always be this way',
+      'fi.wish': 'May everything come easy to KaZzak, and may confused have a good day, warm tea and someone close by. The witnesses are heading back to their cushions.',
+      'fi.btn': 'Leave a paw print',
+      'fi.count0': 'No paw prints yet.',
+      'fi.count': 'Paw prints left: {n}. Ginger approves.',
+
+      'ft.line': 'drawn by hand, no pictures from the internet.',
+      'ft.top': 'Back to top'
     }
   };
 
   let lang = root.lang === 'en' ? 'en' : 'ru';
-  const T = () => I18N[lang];
-  const t = (key) => (T()[key] !== undefined ? T()[key] : I18N.ru[key]);
-  const fmt = (key, n) => t(key).replace('{n}', n);
+  const dict = () => I18N[lang];
+
+  function t(key, vars) {
+    let s = dict()[key];
+    if (s === undefined) s = I18N.ru[key];
+    if (s === undefined) return key;
+    if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+    return s;
+  }
+  const list = (key) => dict()[key] || I18N.ru[key] || [];
+
+  const lastPick = {};
+  function pick(key) {
+    const arr = list(key);
+    if (!arr.length) return '';
+    let i;
+    do { i = Math.floor(Math.random() * arr.length); } while (arr.length > 1 && i === lastPick[key]);
+    lastPick[key] = i;
+    return arr[i];
+  }
 
   /* ---------------------------------------------------------
-     Конфетти
+     Иллюстрации: локальные SVG встраиваются в страницу,
+     чтобы персонажи могли моргать и реагировать.
      --------------------------------------------------------- */
-  const COLORS = ['#ff5c9a', '#ff8fb8', '#c8195c', '#ffc2d9', '#ffd36e', '#ffffff', '#c9a7ff'];
-  const SHAPES = ['heart', 'heart', 'heart', 'sparkle', 'petal', 'paw'];
-  let activeLayers = 0;
-  const MAX_LAYERS = 4;
-
-  function makeParticle(size) {
-    const el = document.createElement('span');
-    el.className = 'particle';
-    el.style.width = size + 'px';
-    el.style.height = size + 'px';
-    el.style.color = pick(COLORS);
-    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + pick(SHAPES) + '"/></svg>';
-    return el;
-  }
-
-  function burst(x, y, options) {
-    const opts = Object.assign({ count: 48, mode: 'burst' }, options);
-    if (activeLayers >= MAX_LAYERS || typeof Element.prototype.animate !== 'function') return;
-
-    const layer = document.createElement('div');
-    layer.className = 'confetti-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(layer);
-    activeLayers++;
-
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-    const reduced = isReduced();
-    const count = reduced ? Math.min(10, opts.count) : opts.count;
-    const finished = [];
-
-    for (let i = 0; i < count; i++) {
-      const p = makeParticle(Math.round(rand(12, 26)));
-      layer.appendChild(p);
-      let frames;
-      let duration;
-      let delay = 0;
-
-      if (reduced) {
-        p.style.left = (x + rand(-110, 110)) + 'px';
-        p.style.top = (y + rand(-80, 40)) + 'px';
-        frames = [
-          { opacity: 0, transform: 'translate(-50%, -50%)' },
-          { opacity: 1, transform: 'translate(-50%, -50%)', offset: 0.3 },
-          { opacity: 0, transform: 'translate(-50%, -50%)' }
-        ];
-        duration = 1400;
-      } else if (opts.mode === 'rain') {
-        p.style.left = rand(0, W) + 'px';
-        p.style.top = '-30px';
-        const fall = H + 70;
-        const sway = rand(-70, 70);
-        const rot = rand(-300, 300);
-        frames = [0, 0.25, 0.5, 0.75, 1].map((s) => ({
-          transform: 'translate(-50%, -50%) translate(' + (sway * Math.sin(s * Math.PI * 2)).toFixed(1) + 'px,' + (fall * s).toFixed(1) + 'px) rotate(' + (rot * s).toFixed(1) + 'deg)',
-          opacity: s > 0.9 ? 0 : 1
-        }));
-        duration = rand(2600, 3800);
-        delay = rand(0, 1100);
-      } else {
-        p.style.left = x + 'px';
-        p.style.top = y + 'px';
-        const angle = rand(-Math.PI * 0.94, -Math.PI * 0.06);
-        const speed = rand(360, 820);
-        const vx = Math.cos(angle) * speed;
-        const vy = Math.sin(angle) * speed;
-        const g = 1300;
-        const T0 = rand(1.2, 1.9);
-        const rot = rand(-540, 540);
-        const steps = 8;
-        frames = [];
-        for (let k = 0; k <= steps; k++) {
-          const s = (T0 * k) / steps;
-          const drag = 1 - (k / steps) * 0.35;
-          frames.push({
-            transform: 'translate(-50%, -50%) translate(' + (vx * s * drag).toFixed(1) + 'px,' + (vy * s + 0.5 * g * s * s).toFixed(1) + 'px) rotate(' + (rot * k / steps).toFixed(1) + 'deg) scale(' + (k === 0 ? 0.4 : 1) + ')',
-            opacity: k >= steps - 1 ? (k === steps ? 0 : 0.6) : 1
-          });
-        }
-        duration = T0 * 1000;
-      }
-
-      const anim = p.animate(frames, { duration, delay, easing: 'linear', fill: 'both' });
-      finished.push(anim.finished.catch(() => {}));
+  const artCache = {};
+  function loadArt(name) {
+    if (!artCache[name]) {
+      artCache[name] = fetch(`art/${name}.svg`).then((r) => {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      });
     }
-
-    let removed = false;
-    const cleanup = () => {
-      if (removed) return;
-      removed = true;
-      layer.remove();
-      activeLayers--;
-    };
-    Promise.all(finished).then(cleanup);
-    setTimeout(cleanup, 6500);
+    return artCache[name];
   }
 
-  function centerOf(el) {
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  async function mountArt(slot) {
+    const name = slot.dataset.art;
+    try {
+      const text = await loadArt(name);
+      const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+      const svg = doc.documentElement;
+      if (!svg || svg.nodeName.toLowerCase() !== 'svg') throw new Error('bad svg');
+      const title = svg.querySelector('title');
+      if (title) title.remove();
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      slot.replaceChildren(document.importNode(svg, true));
+    } catch (e) {
+      // Без сервера (file://) fetch недоступен: показываем тот же файл картинкой.
+      const img = new Image();
+      img.src = `art/${name}.svg`;
+      img.alt = '';
+      img.decoding = 'async';
+      slot.replaceChildren(img);
+    }
+  }
+
+  const artReady = Promise.all($$('[data-art]').map(mountArt));
+
+  /* ---------------------------------------------------------
+     Тема
+     --------------------------------------------------------- */
+  const themeBtn = $('#themeToggle');
+  const themeMeta = $('meta[name="theme-color"]');
+
+  function applyTheme(theme, persist) {
+    if (persist && !calm()) {
+      root.classList.add('theme-anim');
+      clearTimeout(applyTheme.t);
+      applyTheme.t = setTimeout(() => root.classList.remove('theme-anim'), 400);
+    }
+    root.dataset.theme = theme;
+    themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    themeMeta.setAttribute('content', theme === 'dark' ? '#141110' : '#f7f3ec');
+    if (persist) store.set('kz-theme', theme);
+  }
+
+  themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!store.get('kz-theme')) applyTheme(e.matches ? 'dark' : 'light', false);
+  });
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+
+  /* ---------------------------------------------------------
+     Язык
+     --------------------------------------------------------- */
+  function applyLang(next, persist) {
+    lang = next;
+    root.lang = next;
+    $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    $$('[data-i18n-attr]').forEach((el) => {
+      el.dataset.i18nAttr.split(';').forEach((pair) => {
+        const [attr, key] = pair.split(':').map((s) => s && s.trim());
+        if (attr && key) el.setAttribute(attr, t(key));
+      });
+    });
+    document.title = t('meta.title');
+    $('meta[name="description"]').setAttribute('content', t('meta.desc'));
+    $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
+    $$('.card__say').forEach((p) => { p.textContent = ''; });
+    hideBubble();
+    renderNow();
+    renderConfirm();
+    renderMeter();
+    renderNote();
+    renderPawCount();
+    if (persist) store.set('kz-lang', next);
+  }
+
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.lang !== lang) applyLang(b.dataset.lang, true);
+  }));
+
+  /* ---------------------------------------------------------
+     Меню на узких экранах, активный раздел, появление
+     --------------------------------------------------------- */
+  const topbar = $('#topbar');
+  const menuBtn = $('#menuBtn');
+  const nav = $('#siteNav');
+
+  function setMenu(open) {
+    topbar.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && topbar.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    if (topbar.classList.contains('is-open') && !topbar.contains(e.target)) setMenu(false);
+  });
+  matchMedia('(min-width: 1061px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  const navLinks = $$('.nav__list a');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => {
+          if (a.getAttribute('href') === `#${en.target.id}`) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'witnesses', 'cute', 'notes', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+
+    const rio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    $$('.reveal').forEach((el) => rio.observe(el));
+  } else {
+    $$('.reveal').forEach((el) => el.classList.add('is-in'));
   }
 
   /* ---------------------------------------------------------
      Тост
      --------------------------------------------------------- */
-  const toast = $('#toast');
-  let toastTimer = null;
-  function showToast(text) {
-    toast.textContent = text;
-    toast.classList.add('is-shown');
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2800);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 3200);
   }
 
   /* ---------------------------------------------------------
-     Персонажи
+     Сцена со свидетелями
      --------------------------------------------------------- */
-  const happyTimers = new WeakMap();
-  function makeHappy(charEl, ms) {
-    if (!charEl) return;
-    charEl.classList.add('is-happy');
-    clearTimeout(happyTimers.get(charEl));
-    happyTimers.set(charEl, setTimeout(() => charEl.classList.remove('is-happy'), ms || 1200));
+  const scene = $('#scene');
+  const bubble = $('#bubble');
+  const actors = {
+    cat: $('.actor--cat'),
+    pugovka: $('.actor--pugovka'),
+    mochi: $('.actor--mochi'),
+    yarn: $('.actor--yarn')
+  };
+  let bubbleTimer;
+
+  function say(who, text) {
+    bubble.textContent = text;
+    bubble.className = `bubble bubble--${who} is-on`;
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(hideBubble, 3800);
+  }
+  function hideBubble() { bubble.classList.remove('is-on'); }
+
+  function react(el, cls, ms) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth; // перезапуск анимации
+    el.classList.add(cls);
+    clearTimeout(el[`_${cls}`]);
+    el[`_${cls}`] = setTimeout(() => el.classList.remove(cls), ms);
   }
 
-  const bubble = $('#catBubble');
-  let bubbleIndex = 0;
-  function renderBubble(pop) {
-    bubble.textContent = T().bubble[bubbleIndex];
-    if (pop) {
-      bubble.classList.remove('is-pop');
-      void bubble.offsetWidth;
-      bubble.classList.add('is-pop');
+  function inView(el) {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 60 && r.top < window.innerHeight - 40;
+  }
+
+  function hearts() {
+    if (calm()) return;
+    const present = $$('.heart', scene).length;
+    const n = Math.min(5, 10 - present);
+    for (let i = 0; i < n; i += 1) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>';
+      h.style.left = `${44 + Math.random() * 12}%`;
+      h.style.top = `${24 + Math.random() * 8}%`;
+      h.style.setProperty('--dx', `${(Math.random() - .5) * 160}%`);
+      h.style.setProperty('--r', `${(Math.random() - .5) * 40}deg`);
+      h.style.animationDelay = `${i * 110}ms`;
+      const done = () => h.remove();
+      h.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 2400);
+      scene.appendChild(h);
     }
   }
-  function nextBubble() {
-    bubbleIndex = (bubbleIndex + 1) % T().bubble.length;
-    renderBubble(true);
+
+  function petCat(fromOutside) {
+    react(actors.cat, 'is-purring', 1900);
+    say('cat', pick('say.cat'));
+    hearts();
+    if (fromOutside && !inView(scene)) toast(t('toast.pet'));
   }
 
-  $$('.hero-char .char').forEach((c) => {
-    c.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      c.classList.add('is-happy');
-      clearTimeout(happyTimers.get(c));
-      if (c.id === 'heroCat') nextBubble();
-    });
-    c.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      c.classList.remove('is-happy');
-    });
-    c.addEventListener('click', () => {
-      makeHappy(c, 1400);
-      const p = centerOf(c);
-      burst(p.x, p.y - 20, { count: 12 });
-      if (c.id === 'heroCat') nextBubble();
-    });
+  function wakeMochi(el) {
+    react(el, 'is-awake', 2400);
+    if (el === actors.mochi) react(scene, 'mochi-awake', 2400);
+  }
+
+  actors.cat.addEventListener('click', () => petCat(false));
+  actors.pugovka.addEventListener('click', () => {
+    react(actors.pugovka, 'is-startled', 1300);
+    say('pugovka', pick('say.pugovka'));
+  });
+  actors.mochi.addEventListener('click', () => {
+    wakeMochi(actors.mochi);
+    say('mochi', pick('say.mochi'));
+  });
+  actors.yarn.addEventListener('click', () => {
+    if (!calm()) react(actors.yarn, 'is-rolling', 2400);
+    react(actors.cat, 'is-watching', 2400);
+    say('yarn', pick('say.yarn'));
+  });
+  $$('[data-pet]').forEach((b) => b.addEventListener('click', () => petCat(true)));
+
+  // Подтвердить новость: штамп на сцене, сердечки, счётчик.
+  const confirmCount = $('#confirmCount');
+  const statConfirm = $('#statConfirm');
+  const sceneStamp = $('#sceneStamp');
+  let confirms = 0;
+
+  function renderConfirm() {
+    confirmCount.textContent = confirms ? t('confirm.count', { n: confirms }) : t('confirm.none');
+    statConfirm.textContent = String(confirms);
+  }
+
+  $('#confirmBtn').addEventListener('click', () => {
+    confirms += 1;
+    react(sceneStamp, 'is-on', 1900);
+    react(actors.cat, 'is-purring', 1900);
+    react(actors.pugovka, 'is-startled', 1300);
+    hearts();
+    renderConfirm();
+    if (!inView(scene)) toast(t('stamp'));
   });
 
-  const cardMochi = $('#cardMochi');
-  const cardBunny = $('#cardBunny');
-  if (cardMochi) {
-    cardMochi.addEventListener('pointerenter', () => cardMochi.classList.add('is-happy'));
-    cardMochi.addEventListener('pointerleave', () => cardMochi.classList.remove('is-happy'));
-  }
-
-  // глаза следят за мышью
-  const chars = $$('.char');
-  let mx = 0;
-  let my = 0;
-  let eyesQueued = false;
-  function updateEyes() {
-    eyesQueued = false;
-    const vh = window.innerHeight;
-    for (const c of chars) {
-      const r = c.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
-      const dx = mx - (r.left + r.width / 2);
-      const dy = my - (r.top + r.height * 0.45);
+  // Взгляд кота следует за курсором (только мышь и без ограничения движения).
+  let eyeFrame = 0;
+  let lastPointer = null;
+  function trackEyes() {
+    eyeFrame = 0;
+    if (!lastPointer) return;
+    $$('.actor--cat .ct-pupil').forEach((p) => {
+      const r = p.getBoundingClientRect();
+      const dx = lastPointer.x - (r.left + r.width / 2);
+      const dy = lastPointer.y - (r.top + r.height / 2);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, d / 260);
-      c.style.setProperty('--lx', ((dx / d) * 5 * k).toFixed(2));
-      c.style.setProperty('--ly', ((dy / d) * 4 * k).toFixed(2));
-    }
+      p.style.transform = `translate(${(dx / d) * 3.2 * k}px, ${(dy / d) * 2.2 * k}px)`;
+    });
   }
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || isReduced()) return;
-    mx = e.clientX;
-    my = e.clientY;
-    if (!eyesQueued) {
-      eyesQueued = true;
-      requestAnimationFrame(updateEyes);
-    }
+    if (!fineMQ.matches || calm()) return;
+    lastPointer = { x: e.clientX, y: e.clientY };
+    if (!eyeFrame) eyeFrame = requestAnimationFrame(trackEyes);
   }, { passive: true });
 
+  // Редкие мелочи: кот моргает, Пуговка шевелит ухом.
+  function idleLoop() {
+    const wait = 3800 + Math.random() * 4200;
+    setTimeout(() => {
+      if (!document.hidden && !calm()) {
+        $$('.art-cat').forEach((svg) => {
+          const host = svg.parentElement;
+          host.classList.add('blink');
+          setTimeout(() => host.classList.remove('blink'), 170);
+        });
+        if (Math.random() < .35) $$('.art-pugovka').forEach((svg) => react(svg.parentElement, 'twitch', 900));
+        if (Math.random() < .2) $$('.art-cat').forEach((svg) => react(svg.parentElement, 'twitch-k', 500));
+      }
+      idleLoop();
+    }, wait);
+  }
+  artReady.then(idleLoop);
+
+  // Подпись «сейчас» зависит от времени суток.
+  const nowText = $('#nowText');
+  function renderNow() {
+    const h = new Date().getHours();
+    const key = h >= 6 && h < 11 ? 'now.morning' : h >= 11 && h < 17 ? 'now.day' : h >= 17 && h < 23 ? 'now.evening' : 'now.night';
+    nowText.textContent = t(key);
+  }
+  setInterval(renderNow, 10 * 60 * 1000);
+
   /* ---------------------------------------------------------
-     Кнопки
+     Портреты свидетелей
      --------------------------------------------------------- */
-  const confettiBtn = $('#confettiBtn');
-  confettiBtn.addEventListener('click', () => {
-    const p = centerOf(confettiBtn);
-    burst(p.x, p.y, { count: 60 });
-    $$('.hero-char .char').forEach((c) => makeHappy(c, 1800));
-  });
-
-  const hugBtn = $('#hugBtn');
-  const heroCat = $('#heroCat');
-  let hugs = 0;
-  hugBtn.addEventListener('click', () => {
-    hugs++;
-    const p = centerOf(hugBtn);
-    burst(p.x, p.y + 10, { count: 16 });
-    heroCat.classList.remove('is-hugged');
-    void heroCat.getBoundingClientRect();
-    heroCat.classList.add('is-hugged');
-    makeHappy(heroCat, 2000);
-    const lines = T().hugs;
-    showToast(lines[(hugs - 1) % lines.length] + ' ' + fmt('hug.count', hugs));
-  });
-  heroCat.addEventListener('animationend', (e) => {
-    if (e.animationName === 'squish') heroCat.classList.remove('is-hugged');
-  });
-
-  const rainBtn = $('#rainBtn');
-  rainBtn.addEventListener('click', () => {
-    const p = centerOf(rainBtn);
-    burst(p.x, p.y, { count: 30 });
-    burst(0, 0, { mode: 'rain', count: 60 });
+  const portraitReactions = {
+    cat: (el) => react(el, 'is-purring', 1900),
+    pugovka: (el) => react(el, 'is-startled', 1300),
+    mochi: (el) => wakeMochi(el)
+  };
+  $$('.portrait').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const who = btn.dataset.react;
+      portraitReactions[who](btn);
+      $('.card__say', btn.closest('.card')).textContent = pick(`say.${who}`);
+    });
   });
 
   /* ---------------------------------------------------------
@@ -453,323 +623,191 @@
   const meter = $('#meter');
   const meterFill = $('#meterFill');
   const meterValue = $('#meterValue');
-  const meterStatus = $('#meterStatus');
+  const meterLevel = $('#meterLevel');
   const meterBtn = $('#meterBtn');
-  const scaleItems = $$('#meterScale li');
-  const LEVEL_MIN = [0, 40, 70, 88];
+  const meterLabel = $('#meterLabel');
+  const verdict = $('#verdict');
+  const scaleItems = $$('.meter__scale li');
+  const meterState = { phase: 'idle', value: 0 };
+  let countFrame = 0;
+  let meterTimer = 0;
 
-  const meterState = { phase: 'init', target: 0, variant: 0 };
-  let meterRaf = null;
+  const levelOf = (v) => (v >= 100 ? 3 : v >= 80 ? 2 : v >= 55 ? 1 : 0);
 
-  const levelIndex = (v) => LEVEL_MIN.reduce((idx, min, i) => (v >= min ? i : idx), 0);
+  function renderMeter() {
+    const v = meterState.value;
+    const measured = meterState.phase === 'done';
+    const lv = levelOf(v);
+    meter.setAttribute('aria-valuenow', String(Math.min(v, 100)));
+    meter.setAttribute('aria-valuetext', measured ? `${v}% — ${t(`lv.${lv}`)}` : t('lv.none'));
+    meter.classList.toggle('is-max', measured && lv === 3);
+    meterLevel.textContent = measured ? t(`lv.${lv}`) : t('lv.none');
+    meterLevel.classList.toggle('is-max', measured && lv === 3);
+    scaleItems.forEach((li, i) => li.classList.toggle('is-on', measured && i === lv));
+    if (meterState.phase !== 'busy') meterValue.textContent = `${measured ? v : 0}%`;
 
-  function renderMeter(v) {
-    meterFill.style.width = v + '%';
-    meterValue.textContent = Math.round(v) + '%';
-    const idx = levelIndex(v);
-    scaleItems.forEach((li, i) => {
-      li.classList.toggle('is-on', i <= idx);
-      li.classList.toggle('is-current', i === idx);
-    });
+    meterBtn.classList.toggle('is-busy', meterState.phase === 'busy');
+    if (meterState.phase === 'busy') {
+      meterBtn.setAttribute('aria-disabled', 'true');
+      meterLabel.textContent = t('cu.busy');
+    } else {
+      meterBtn.removeAttribute('aria-disabled');
+      meterLabel.textContent = t(meterState.phase === 'done' ? 'cu.again' : 'cu.btn');
+    }
+    verdict.classList.toggle('is-result', measured);
+    verdict.textContent = measured ? t(`verdict.${Math.max(1, lv)}`) : t('cu.hint');
   }
 
-  function renderMeterText() {
-    if (meterState.phase === 'init') {
-      meterStatus.textContent = t('meter.init');
-      meter.setAttribute('aria-valuetext', t('meter.init'));
-      return;
-    }
-    if (meterState.phase === 'measuring') {
-      meterStatus.textContent = t('meter.measuring');
-      return;
-    }
-    const v = meterState.target;
-    const idx = levelIndex(v);
-    const list = v >= 100 ? T().status.max : (T().status[idx] || T().status[2]);
-    meterStatus.textContent = v + '% — ' + list[meterState.variant % list.length];
-    meter.setAttribute('aria-valuetext', v + '% — ' + t('level.' + idx));
-  }
+  meterBtn.addEventListener('click', () => {
+    if (meterState.phase === 'busy') return;
+    // Результат всегда высокий: новость слишком милая.
+    const roll = Math.random();
+    const target = roll < .35 ? 100 + Math.floor(Math.random() * 21) : roll < .75 ? 86 + Math.floor(Math.random() * 14) : 72 + Math.floor(Math.random() * 8);
+    meterState.phase = 'busy';
+    renderMeter();
 
-  function finishMeter() {
-    const v = meterState.target;
-    meterState.phase = 'done';
-    meter.setAttribute('aria-valuenow', String(v));
-    meter.classList.toggle('is-max', v >= 100);
-    renderMeterText();
-    if (v >= 88) {
-      makeHappy(cardBunny, 1800);
-      const p = centerOf(meterValue);
-      burst(p.x, p.y, { count: v >= 100 ? 36 : 14 });
-    }
-  }
+    meterFill.style.transition = 'none';
+    meterFill.style.width = '0%';
+    void meterFill.offsetWidth;
+    meterFill.style.transition = '';
+    meterFill.style.width = `${Math.min(target, 100)}%`;
 
-  function measure() {
-    let target;
-    do { target = Math.min(100, Math.round(rand(72, 103))); } while (target === meterState.target);
-    meterState.target = target;
-    meterState.variant = Math.floor(Math.random() * 3);
-    meterState.phase = 'measuring';
-    cancelAnimationFrame(meterRaf);
-    meter.classList.remove('is-max');
-    renderMeterText();
-
-    if (isReduced()) {
-      renderMeter(target);
-      finishMeter();
-      return;
-    }
+    const duration = calm() ? 0 : 1200;
     const start = performance.now();
-    const duration = 1700;
-    const step = (now) => {
-      const k = Math.min(1, (now - start) / duration);
-      renderMeter(target * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) meterRaf = requestAnimationFrame(step);
-      else finishMeter();
+    cancelAnimationFrame(countFrame);
+    const finish = () => {
+      if (meterState.phase !== 'busy') return;
+      cancelAnimationFrame(countFrame);
+      clearTimeout(meterTimer);
+      meterState.phase = 'done';
+      meterState.value = target;
+      renderMeter();
     };
-    renderMeter(0);
-    meterRaf = requestAnimationFrame(step);
-  }
-  meterBtn.addEventListener('click', measure);
+    if (!duration) { finish(); return; }
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      meterValue.textContent = `${Math.round(target * eased)}%`;
+      if (p < 1) countFrame = requestAnimationFrame(step);
+      else finish();
+    };
+    countFrame = requestAnimationFrame(step);
+    // Если вкладка в фоне и кадры не идут, результат всё равно появится.
+    meterTimer = setTimeout(finish, duration + 120);
+  });
 
   /* ---------------------------------------------------------
-     Записочки
+     Записки
      --------------------------------------------------------- */
-  const messageEl = $('#message');
-  const messageBtn = $('#messageBtn');
-  const messageCount = $('#messageCount');
-  let bag = [];
-  let currentMessage = -1;
-  let readCount = 0;
+  const AUTHORS = ['cat', 'pugovka', 'mochi'];
+  const NOTES = [];
+  AUTHORS.forEach((a) => { for (let i = 0; i < 6; i += 1) NOTES.push({ author: a, i }); });
+  const noteEl = $('#note');
+  const noteText = $('#noteText');
+  const noteAuthor = $('#noteAuthor');
+  const noteNo = $('#noteNo');
+  const noteAvatar = $('#noteAvatar');
+  const noteCount = $('#noteCount');
+  const notes = { current: -1, read: new Set(), bag: [], lap: false };
+  let avatarFor = 'box';
 
   function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
+    for (let i = arr.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
   }
-  function nextMessageIndex() {
-    if (!bag.length) {
-      bag = shuffle(T().messages.map((_, i) => i));
-      if (bag[0] === currentMessage) bag.push(bag.shift());
+
+  function setAvatar(who) {
+    if (avatarFor === who) return;
+    avatarFor = who;
+    noteAvatar.className = `avatar avatar--${who}`;
+    if (who === 'box') {
+      noteAvatar.innerHTML = '<svg class="ico" focusable="false"><use href="#i-note"/></svg>';
+    } else {
+      const slot = document.createElement('span');
+      slot.dataset.art = who;
+      noteAvatar.replaceChildren(slot);
+      mountArt(slot);
     }
-    return bag.shift();
-  }
-  function renderMessage() {
-    messageEl.textContent = currentMessage < 0 ? t('msg.init') : T().messages[currentMessage];
-    messageCount.textContent = fmt('msg.count', readCount);
   }
 
-  messageBtn.addEventListener('click', () => {
-    currentMessage = nextMessageIndex();
-    readCount++;
-    renderMessage();
-    messageEl.classList.remove('is-new');
-    void messageEl.offsetWidth;
-    messageEl.classList.add('is-new');
-    makeHappy(cardMochi, 1300);
-    const p = centerOf(messageBtn);
-    burst(p.x, p.y, { count: 10 });
-  });
-
-  /* ---------------------------------------------------------
-     Язык
-     --------------------------------------------------------- */
-  const langToggle = $('#langToggle');
-  function applyLang(next) {
-    lang = next;
-    root.lang = lang;
-    $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    $$('[data-i18n-attr]').forEach((el) => {
-      el.dataset.i18nAttr.split(';').forEach((pair) => {
-        const [attr, key] = pair.split(':');
-        el.setAttribute(attr, t(key));
-      });
-    });
-    const desc = $('meta[name="description"]');
-    if (desc) desc.setAttribute('content', t('meta.desc'));
-    renderBubble(false);
-    renderMeterText();
-    renderMessage();
-  }
-  langToggle.addEventListener('click', () => {
-    applyLang(lang === 'ru' ? 'en' : 'ru');
-    store.set('kz-lang', lang);
-  });
-
-  /* ---------------------------------------------------------
-     Тема
-     --------------------------------------------------------- */
-  const themeToggle = $('#themeToggle');
-  const themeMeta = $('meta[name="theme-color"]');
-  let themeAnimTimer = null;
-
-  function applyTheme(theme, animate) {
-    if (animate && !isReduced()) {
-      root.classList.add('theme-anim');
-      clearTimeout(themeAnimTimer);
-      themeAnimTimer = setTimeout(() => root.classList.remove('theme-anim'), 500);
+  function renderNote() {
+    const total = NOTES.length;
+    if (notes.current < 0) {
+      setAvatar('box');
+      noteAuthor.textContent = t('no.box');
+      noteNo.textContent = '№ —';
+      noteText.textContent = t('no.placeholder');
+    } else {
+      const n = NOTES[notes.current];
+      setAvatar(n.author);
+      noteAuthor.textContent = t(`name.${n.author}`);
+      noteNo.textContent = `№ ${String(notes.current + 1).padStart(2, '0')}`;
+      noteText.textContent = list(`notes.${n.author}`)[n.i];
     }
-    root.setAttribute('data-theme', theme);
-    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#2a1027' : '#ffd3e4');
+    noteCount.textContent = notes.read.size === total && notes.lap
+      ? t('no.all', { total })
+      : t('no.count', { n: notes.read.size, total });
   }
-  themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next, true);
-    store.set('kz-theme', next);
-    showToast(t(next === 'dark' ? 'theme.toDark' : 'theme.toLight'));
-    $$('.hero-char .char').forEach((c) => makeHappy(c, 1000));
-  });
-  // если пользователь сам не выбирал тему — следуем системе
-  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
-  const onSystemTheme = () => {
-    if (!store.get('kz-theme')) applyTheme(darkMQ.matches ? 'dark' : 'light', true);
-  };
-  if (darkMQ.addEventListener) darkMQ.addEventListener('change', onSystemTheme);
 
-  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
-  applyLang(lang);
+  $('#noteBtn').addEventListener('click', () => {
+    if (notes.read.size === NOTES.length) {
+      notes.read.clear();
+      notes.lap = false;
+    }
+    if (!notes.bag.length) {
+      notes.bag = shuffle(NOTES.map((_, i) => i).filter((i) => !notes.read.has(i) && i !== notes.current));
+      if (!notes.bag.length) notes.bag = shuffle(NOTES.map((_, i) => i).filter((i) => i !== notes.current));
+    }
+    notes.current = notes.bag.pop();
+    notes.read.add(notes.current);
+    if (notes.read.size === NOTES.length) notes.lap = true;
+    renderNote();
+    if (!calm()) {
+      noteEl.classList.remove('is-new');
+      void noteEl.offsetWidth;
+      noteEl.classList.add('is-new');
+    }
+  });
 
   /* ---------------------------------------------------------
-     Появление секций, милометр, активный пункт меню
+     Финал: лапки
      --------------------------------------------------------- */
-  const reveals = $$('.reveal');
-  const meterCard = $('.meter-card');
+  const paws = $('#paws');
+  const pawCount = $('#pawCount');
+  let pawTotal = 0;
+  const MAX_PAWS = 9;
 
-  if ('IntersectionObserver' in window && !isReduced()) {
-    const revealIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealIO.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => revealIO.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+  function renderPawCount() {
+    pawCount.textContent = pawTotal ? t('fi.count', { n: pawTotal }) : t('fi.count0');
   }
 
-  if ('IntersectionObserver' in window) {
-    const meterIO = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        meterIO.disconnect();
-        setTimeout(measure, 350);
-      }
-    }, { threshold: 0.45 });
-    meterIO.observe(meterCard);
-
-    const links = $$('.nav__link');
-    const navIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id === 'final' ? 'mood' : entry.target.id;
-        links.forEach((a) => {
-          const on = a.getAttribute('href') === '#' + id;
-          a.classList.toggle('is-active', on);
-          if (on) a.setAttribute('aria-current', 'location');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'cute', 'mood', 'final'].forEach((id) => {
-      const s = document.getElementById(id);
-      if (s) navIO.observe(s);
-    });
-  } else {
-    measure();
-  }
+  $('#pawBtn').addEventListener('click', () => {
+    pawTotal += 1;
+    const p = document.createElement('span');
+    p.className = 'paw';
+    p.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>';
+    // Лапки ложатся по кругу вокруг кота.
+    const a = Math.random() * Math.PI * 2;
+    const r = 40 + Math.random() * 8;
+    p.style.left = `${50 + Math.cos(a) * r}%`;
+    p.style.top = `${50 + Math.sin(a) * r}%`;
+    p.style.setProperty('--r', `${Math.round((a * 180) / Math.PI + 90)}deg`);
+    paws.appendChild(p);
+    const live = $$('.paw:not(.is-old)', paws);
+    if (live.length > MAX_PAWS) {
+      const old = live[0];
+      old.classList.add('is-old');
+      setTimeout(() => old.remove(), calm() ? 0 : 450);
+    }
+    react($('.final__cat'), 'is-purring', 1900);
+    renderPawCount();
+  });
 
   /* ---------------------------------------------------------
-     Курсор-сердечко (только мышь и без reduced motion)
+     Старт
      --------------------------------------------------------- */
-  let cursor = null;
-
-  function initCursor() {
-    if (cursor || !fineMQ.matches || isReduced()) return;
-    const el = document.createElement('div');
-    el.className = 'cursor-heart';
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<div class="cursor-heart__inner"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></div>';
-    document.body.appendChild(el);
-
-    let tx = -100, ty = -100, x = -100, y = -100;
-    let raf = null;
-    let lastTrail = 0;
-    let trails = 0;
-
-    const loop = () => {
-      x += (tx - x) * 0.24;
-      y += (ty - y) * 0.24;
-      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-      raf = (Math.abs(tx - x) > 0.2 || Math.abs(ty - y) > 0.2) ? requestAnimationFrame(loop) : null;
-    };
-
-    const spawnTrail = (px, py) => {
-      const s = document.createElement('span');
-      s.className = 'trail';
-      s.setAttribute('aria-hidden', 'true');
-      s.style.color = pick(['#ffc65c', '#ff8fb8', '#ff5c9a']);
-      s.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>';
-      document.body.appendChild(s);
-      trails++;
-      const dx = rand(-10, 10);
-      const a = s.animate([
-        { transform: 'translate(' + px + 'px,' + py + 'px) scale(1)', opacity: 0.9 },
-        { transform: 'translate(' + (px + dx) + 'px,' + (py + 16) + 'px) scale(0.2)', opacity: 0 }
-      ], { duration: 700, easing: 'ease-out' });
-      const done = () => { s.remove(); trails--; };
-      a.onfinish = done;
-      a.oncancel = done;
-    };
-
-    const onMove = (e) => {
-      if (e.pointerType !== 'mouse') return;
-      tx = e.clientX;
-      ty = e.clientY;
-      el.classList.add('is-shown');
-      if (!raf) raf = requestAnimationFrame(loop);
-      const now = performance.now();
-      if (now - lastTrail > 90 && trails < 10) {
-        lastTrail = now;
-        spawnTrail(tx, ty);
-      }
-    };
-    const onOver = (e) => {
-      el.classList.toggle('is-hover', !!(e.target.closest && e.target.closest('a, button, .char, [tabindex]')));
-    };
-    const onDown = () => el.classList.add('is-press');
-    const onUp = () => el.classList.remove('is-press');
-    const onLeave = (e) => { if (!e.relatedTarget) el.classList.remove('is-shown'); };
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerover', onOver, { passive: true });
-    window.addEventListener('pointerdown', onDown, { passive: true });
-    window.addEventListener('pointerup', onUp, { passive: true });
-    document.addEventListener('mouseout', onLeave);
-
-    cursor = {
-      destroy() {
-        window.removeEventListener('pointermove', onMove);
-        document.removeEventListener('pointerover', onOver);
-        window.removeEventListener('pointerdown', onDown);
-        window.removeEventListener('pointerup', onUp);
-        document.removeEventListener('mouseout', onLeave);
-        cancelAnimationFrame(raf);
-        el.remove();
-        cursor = null;
-      }
-    };
-  }
-
-  function syncCursor() {
-    if (fineMQ.matches && !isReduced()) initCursor();
-    else if (cursor) cursor.destroy();
-  }
-  syncCursor();
-  [reduceMQ, fineMQ].forEach((mq) => {
-    if (mq.addEventListener) mq.addEventListener('change', syncCursor);
-    else if (mq.addListener) mq.addListener(syncCursor);
-  });
+  applyLang(lang, false);
 })();

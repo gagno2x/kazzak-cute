@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 250" class="art art-cat">
+  <title>Рыжий</title>
+  <!-- Рыжий: кот-свидетель с надорванным правым ухом, зелёным платком и полуприкрытыми «я всё решил» глазами -->
+
+  <!-- Хвост: трубка из двух штрихов, светлый кончик, полоски -->
+  <g class="ct-tail">
+    <path d="M178 226 C 224 226, 246 196, 238 160 C 232 132, 210 124, 204 138" fill="none" stroke="#2f2019" stroke-width="27" stroke-linecap="round"/>
+    <path d="M178 226 C 224 226, 246 196, 238 160 C 232 132, 210 124, 204 138" fill="none" stroke="#d98a52" stroke-width="19" stroke-linecap="round"/>
+    <path d="M215 129 C 209 130, 204 134, 204 138" fill="none" stroke="#fbf1dc" stroke-width="19" stroke-linecap="round"/>
+    <path d="M221 200 L235 212 M230 181 L248 179" stroke="#b8663a" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Тело -->
+  <g class="ct-body">
+    <path d="M130 96 C 84 96, 60 142, 60 190 C 60 226, 90 240, 130 240 C 170 240, 200 226, 200 190 C 200 142, 176 96, 130 96 Z" fill="#d98a52" stroke="#2f2019" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#b8663a" stroke-width="4.5" stroke-linecap="round">
+      <path d="M64 168 C 72 166, 78 168, 83 175"/>
+      <path d="M62 190 C 70 188, 77 191, 80 198"/>
+      <path d="M196 168 C 188 166, 182 168, 177 175"/>
+      <path d="M198 190 C 190 188, 183 191, 180 198"/>
+    </g>
+    <path d="M78 214 C 74 196, 86 184, 100 192 M182 214 C 186 196, 174 184, 160 192" fill="none" stroke="#2f2019" stroke-width="3" stroke-linecap="round"/>
+    <path d="M130 132 C 110 132, 100 162, 104 196 C 107 222, 153 222, 156 196 C 160 162, 150 132, 130 132 Z" fill="#fbf1dc"/>
+    <path d="M118 172 l6 4 l6 -4 M126 190 l6 4 l6 -4" fill="none" stroke="#e6d3b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Лапы -->
+    <ellipse cx="108" cy="234" rx="18" ry="11" fill="#fbf1dc" stroke="#2f2019" stroke-width="3.5"/>
+    <ellipse cx="152" cy="234" rx="18" ry="11" fill="#fbf1dc" stroke="#2f2019" stroke-width="3.5"/>
+    <path d="M103 230 v6 M112 230 v6 M147 230 v6 M156 230 v6" stroke="#2f2019" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Платок -->
+    <path d="M84 128 C 104 146, 156 146, 176 128 L 181 142 C 160 162, 100 162, 79 142 Z" fill="#3f6b4a" stroke="#2f2019" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M146 152 L 168 152 L 161 180 Z" fill="#3f6b4a" stroke="#2f2019" stroke-width="3.5" stroke-linejoin="round"/>
+    <g fill="#f2c94c"><circle cx="100" cy="149" r="2.6"/><circle cx="118" cy="154" r="2.6"/><circle cx="160" cy="146" r="2.6"/><circle cx="158" cy="164" r="2.4"/></g>
+  </g>
+
+  <!-- Голова -->
+  <g class="ct-head">
+    <path d="M84 70 L 74 20 L 120 46 Z" fill="#d98a52" stroke="#2f2019" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M89 60 L 83 32 L 108 47 Z" fill="#e8a497"/>
+    <g class="ct-ear-r">
+      <path d="M140 46 L 186 20 L 183 38 L 175 42 L 181 50 L 176 70 Z" fill="#d98a52" stroke="#2f2019" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M154 48 L 175 35 L 170 58 Z" fill="#e8a497"/>
+    </g>
+    <path d="M72 94 C 68 56, 98 40, 130 40 C 162 40, 192 56, 188 94 C 196 100, 194 114, 182 116 C 172 134, 152 142, 130 142 C 108 142, 88 134, 78 116 C 66 114, 64 100, 72 94 Z" fill="#d98a52" stroke="#2f2019" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M114 52 L120 64 L130 56 L140 64 L146 52" fill="none" stroke="#b8663a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 100 l13 2 M76 110 l11 -1 M186 100 l-13 2 M184 110 l-11 -1" stroke="#b8663a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M106 112 C 106 98, 154 98, 154 112 C 154 126, 140 132, 130 132 C 120 132, 106 126, 106 112 Z" fill="#fbf1dc"/>
+    <ellipse cx="95" cy="116" rx="8" ry="4.5" fill="#e8a497" opacity=".85"/>
+    <ellipse cx="165" cy="116" rx="8" ry="4.5" fill="#e8a497" opacity=".85"/>
+
+    <!-- Открытые глаза: жёлтые, с вертикальным зрачком и тяжёлым веком -->
+    <g class="ct-eyes-open">
+      <g class="ct-eye">
+        <ellipse cx="106" cy="88" rx="12.5" ry="11.5" fill="#f2c94c" stroke="#2f2019" stroke-width="3"/>
+        <g class="ct-pupil"><ellipse cx="106" cy="89" rx="3.6" ry="8.5" fill="#2f2019"/><circle cx="103.4" cy="85" r="2" fill="#fffaf0"/></g>
+        <path d="M92.5 87 C 98 80, 114 80, 119.5 87 L 120 74 L 92 74 Z" fill="#d98a52"/>
+        <path d="M93 87 C 99 81.5, 113 81.5, 119 87" fill="none" stroke="#2f2019" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <g class="ct-eye">
+        <ellipse cx="154" cy="88" rx="12.5" ry="11.5" fill="#f2c94c" stroke="#2f2019" stroke-width="3"/>
+        <g class="ct-pupil"><ellipse cx="154" cy="89" rx="3.6" ry="8.5" fill="#2f2019"/><circle cx="151.4" cy="85" r="2" fill="#fffaf0"/></g>
+        <path d="M140.5 87 C 146 80, 162 80, 167.5 87 L 168 74 L 140 74 Z" fill="#d98a52"/>
+        <path d="M141 87 C 147 81.5, 161 81.5, 167 87" fill="none" stroke="#2f2019" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- Закрытые от удовольствия глаза -->
+    <g class="ct-eyes-closed" fill="none" stroke="#2f2019" stroke-width="3.5" stroke-linecap="round">
+      <path d="M94 89 C 100 95, 112 95, 118 89"/>
+      <path d="M142 89 C 148 95, 160 95, 166 89"/>
+    </g>
+
+    <path d="M124 104 L136 104 L130 111 Z" fill="#d9707e" stroke="#2f2019" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="ct-mouth" d="M130 111 V 115 M130 115 C 126 120, 120 119, 118 115 M130 115 C 135 120, 141 118, 144 112" fill="none" stroke="#2f2019" stroke-width="3" stroke-linecap="round"/>
+    <path d="M104 114 L 70 108 M104 119 L 68 122 M156 114 L 190 108 M156 119 L 192 122" stroke="#2f2019" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  </g>
+</svg>

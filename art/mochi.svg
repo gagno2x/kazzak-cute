@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" class="art art-mochi">
+  <title>Моти</title>
+  <!-- Моти: розовый сакура-моти, вместо шапки листик с цветком. Почти всегда спит. -->
+
+  <ellipse cx="24" cy="128" rx="12" ry="9" fill="#f3cfcf" stroke="#2f2019" stroke-width="3"/>
+  <ellipse cx="196" cy="128" rx="12" ry="9" fill="#f3cfcf" stroke="#2f2019" stroke-width="3"/>
+
+  <path class="mo-body" d="M18 136 C 16 78, 62 40, 110 40 C 158 40, 204 78, 202 136 C 202 150, 184 154, 110 154 C 36 154, 18 150, 18 136 Z" fill="#f3cfcf" stroke="#2f2019" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="#fbeaea">
+    <ellipse cx="60" cy="92" rx="3.2" ry="1.6" transform="rotate(-25 60 92)"/>
+    <ellipse cx="152" cy="86" rx="3.2" ry="1.6" transform="rotate(20 152 86)"/>
+    <ellipse cx="172" cy="118" rx="3.2" ry="1.6" transform="rotate(-10 172 118)"/>
+    <ellipse cx="46" cy="124" rx="3.2" ry="1.6" transform="rotate(35 46 124)"/>
+    <ellipse cx="132" cy="140" rx="3.2" ry="1.6" transform="rotate(-30 132 140)"/>
+    <ellipse cx="88" cy="140" rx="3.2" ry="1.6" transform="rotate(15 88 140)"/>
+  </g>
+  <path d="M40 104 C 44 84, 56 72, 70 66" fill="none" stroke="#fff7f2" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+
+  <!-- Листик-шапка -->
+  <g class="mo-leaf">
+    <path d="M58 64 C 52 66, 47 62, 45 57" fill="none" stroke="#2f2019" stroke-width="3" stroke-linecap="round"/>
+    <path d="M58 64 C 66 30, 128 14, 172 46 C 166 52, 150 56, 132 56 C 108 56, 80 66, 58 64 Z" fill="#6f9a5e" stroke="#2f2019" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 61 C 96 50, 130 43, 166 46 M92 53 l -5 -9 M114 48 l -3 -10 M136 46 l -1 -9 M104 51 l 6 4 M126 47 l 6 5" fill="none" stroke="#3f6b4a" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(150 36)" stroke="#2f2019" stroke-width="1.5">
+      <circle cx="0" cy="-5" r="4" fill="#f6dfe2"/><circle cx="4.8" cy="-1.5" r="4" fill="#f6dfe2"/><circle cx="3" cy="4" r="4" fill="#f6dfe2"/><circle cx="-3" cy="4" r="4" fill="#f6dfe2"/><circle cx="-4.8" cy="-1.5" r="4" fill="#f6dfe2"/>
+      <circle cx="0" cy="0" r="2.6" fill="#f2c94c"/>
+    </g>
+  </g>
+
+  <ellipse cx="70" cy="119" rx="10" ry="5" fill="#e58f9a" opacity=".75"/>
+  <ellipse cx="152" cy="119" rx="10" ry="5" fill="#e58f9a" opacity=".75"/>
+
+  <!-- Сонное лицо -->
+  <g class="mo-sleep">
+    <path d="M80 104 C 86 110, 96 110, 102 104 M120 104 C 126 110, 136 110, 142 104" fill="none" stroke="#2f2019" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="111" cy="123" rx="3.5" ry="4.2" fill="#2f2019"/>
+    <circle class="mo-bubble" cx="125" cy="122" r="6" fill="#ffffff" fill-opacity=".65" stroke="#2f2019" stroke-width="1.6"/>
+  </g>
+  <!-- Проснувшееся лицо -->
+  <g class="mo-awake">
+    <ellipse cx="91" cy="104" rx="4.2" ry="5.4" fill="#2f2019"/>
+    <ellipse cx="131" cy="104" rx="4.2" ry="5.4" fill="#2f2019"/>
+    <circle cx="89.6" cy="102" r="1.5" fill="#fffaf0"/><circle cx="129.6" cy="102" r="1.5" fill="#fffaf0"/>
+    <path d="M103 119 C 107 125, 115 125, 119 119" fill="none" stroke="#2f2019" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
