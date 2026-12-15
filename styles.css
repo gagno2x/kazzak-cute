@@ -60,6 +60,7 @@
 }
 
 [data-theme="dark"] {
+  --accent-ink: var(--accent);
   --bg: #141110;
   --surface: #1f1a17;
   --surface-2: #29221e;
