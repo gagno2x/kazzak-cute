@@ -19,7 +19,7 @@
   const I18N = {
     ru: {
       'meta.title': 'KaZzak моггает confused',
-      'meta.desc': 'Официальное заявление: KaZzak моггает confused. Подтверждено тремя свидетелями — котом, зайчихой и моти.',
+      'meta.desc': 'Официальное заявление: KaZzak моггает confused. Подтверждено тремя свидетелями — котом, зайчихой и мишкой.',
       'skip': 'Перейти к содержимому',
       'brand.label': 'KaZzak — в начало страницы',
       'nav.label': 'Разделы',
@@ -33,26 +33,26 @@
       'menu.label': 'Меню',
 
       'hero.badge': 'Официальное заявление',
-      'hero.lead': 'Новость подтверждена тремя свидетелями с подоконника: котом, зайчихой и моти. Спорить бесполезно — можно только поставить подпись.',
+      'hero.lead': 'Новость подтверждена тремя свидетелями с подоконника: котом, зайчихой и мишкой. Спорить бесполезно — можно только поставить подпись.',
       'hero.cta': 'Подтвердить новость',
       'hero.more': 'Кто свидетели',
       'confirm.none': 'Подтверждений пока нет. Будь первым.',
       'confirm.count': 'Подтверждений от тебя: {n}. Свидетели довольны.',
       'stamp': 'Подтверждено',
-      'scene.label': 'Свидетели на подоконнике: кот Рыжий, зайчиха Пуговка и Моти',
+      'scene.label': 'Свидетели на подоконнике: кот Рыжий, зайчиха Пуговка и Тедди',
       'scene.hint': 'Свидетелей можно нажимать — каждый отвечает по-своему.',
       'actor.cat': 'Погладить Рыжего',
       'actor.pugovka': 'Окликнуть Пуговку',
-      'actor.mochi': 'Разбудить Моти',
+      'actor.teddy': 'Разбудить Тедди',
       'actor.yarn': 'Покатить клубок',
       'now.label': 'Сейчас:',
       'now.morning': 'Пуговка переписывает новость в блокнот. Уже третий раз.',
       'now.day': 'Рыжий занял солнечный квадрат и не двигается.',
-      'now.evening': 'Моти проснулся к чаю, услышал новость и одобрил.',
+      'now.evening': 'Тедди проснулся к чаю, услышал новость и одобрил.',
       'now.night': 'Все спят. Новость остаётся в силе.',
       'say.cat': ['Мрр. Подтверждаю.', 'KaZzak моггает confused. Я видел.', 'Продолжай гладить, это часть процедуры.', 'Мрр. Сомнений нет.'],
       'say.pugovka': ['Ой! Я как раз записывала новость.', 'Пункт «подтвердить» — выполнено!', 'Я всё зафиксировала. Три раза.', 'Подпись свидетеля поставлена!'],
-      'say.mochi': ['…подтверждаю… ещё пять минут…', 'Мм? KaZzak опять моггает? Хорошо.', 'Хррр… печенье… подтверждаю…', 'Я не сплю. Я свидетельствую с закрытыми глазами.'],
+      'say.teddy': ['…подтверждаю… ещё пять минут…', 'Мм? KaZzak опять моггает? Хорошо.', 'Хррр… печенье… подтверждаю…', 'Я не сплю. Я свидетельствую с закрытыми глазами.'],
       'say.yarn': ['Я не смотрю на клубок. Я на новость смотрю.', 'Клубок укатился. Новость осталась.'],
       'toast.pet': 'Котик обнят и мурчит наверху страницы.',
 
@@ -61,7 +61,7 @@
       'wi.lede': 'Каждый дал показания. Нажми на портрет, чтобы задать свидетелю вопрос.',
       'name.cat': 'Рыжий',
       'name.pugovka': 'Пуговка',
-      'name.mochi': 'Моти',
+      'name.teddy': 'Тедди',
       'facts.whereM': 'Где был',
       'facts.whereF': 'Где была',
       'facts.sign': 'Примета',
@@ -75,11 +75,11 @@
       'card.pugovka.quote': '«Записала в список: KaZzak моггает confused. Пункт выполнен».',
       'card.pugovka.where': 'у кружки, с планшетом и карандашом',
       'card.pugovka.sign': 'жёлтый сарафан с одной большой пуговицей',
-      'card.mochi.btn': 'Разбудить',
-      'card.mochi.role': 'Свидетель №3 · моти',
-      'card.mochi.quote': '«Проснулся ради такого. Подтверждаю и сплю дальше».',
-      'card.mochi.where': 'на жёлтой подушке, почти спал',
-      'card.mochi.sign': 'листик вместо шапки',
+      'card.teddy.btn': 'Разбудить',
+      'card.teddy.role': 'Свидетель №3 · мишка',
+      'card.teddy.quote': '«Проснулся ради такого. Подтверждаю и сплю дальше».',
+      'card.teddy.where': 'на жёлтой подушке, почти спал',
+      'card.teddy.sign': 'розовая бабочка и заплатка-сердечко',
 
       'cu.eyebrow': 'Уровень милоты',
       'cu.title': 'Насколько это мило?',
@@ -108,7 +108,7 @@
       'no.placeholder': 'Здесь появится записка. Нажми «Получить записку».',
       'no.w.cat': 'коротко и по делу',
       'no.w.pugovka': 'списками и с заботой',
-      'no.w.mochi': 'сонно, но мудро',
+      'no.w.teddy': 'сонно, но мудро',
       'no.btn': 'Получить записку',
       'no.count': 'Прочитано: {n} из {total}',
       'no.all': 'Прочитаны все {total}. Дальше по второму кругу.',
@@ -128,7 +128,7 @@
         'Если что-то потерялось — оно найдётся. Я нашла даже вторую варежку.',
         'Не обязательно знать весь план. Достаточно следующего шага.'
       ],
-      'notes.mochi': [
+      'notes.teddy': [
         'Отдых — это не награда. Это часть плана. Хррр.',
         'Всё, что можно сделать потом, можно сделать потом.',
         'Чай вкуснее, если пить его не торопясь. Проверено.',
@@ -150,7 +150,7 @@
 
     en: {
       'meta.title': 'KaZzak моггает confused',
-      'meta.desc': 'Official statement: KaZzak моггает confused. Confirmed by three witnesses — a cat, a bunny and a mochi.',
+      'meta.desc': 'Official statement: KaZzak моггает confused. Confirmed by three witnesses — a cat, a bunny and a teddy bear.',
       'skip': 'Skip to content',
       'brand.label': 'KaZzak — back to top',
       'nav.label': 'Sections',
@@ -164,26 +164,26 @@
       'menu.label': 'Menu',
 
       'hero.badge': 'Official statement',
-      'hero.lead': 'The news is confirmed by three witnesses from the windowsill: a cat, a bunny and a mochi. No point arguing — you can only add your signature.',
+      'hero.lead': 'The news is confirmed by three witnesses from the windowsill: a cat, a bunny and a teddy bear. No point arguing — you can only add your signature.',
       'hero.cta': 'Confirm the news',
       'hero.more': 'Who are the witnesses',
       'confirm.none': 'No confirmations yet. Be the first.',
       'confirm.count': 'Your confirmations: {n}. The witnesses are pleased.',
       'stamp': 'Confirmed',
-      'scene.label': 'Witnesses on the windowsill: Ginger the cat, Button the bunny and Mochi',
+      'scene.label': 'Witnesses on the windowsill: Ginger the cat, Button the bunny and Teddy',
       'scene.hint': 'Tap the witnesses — each one answers in their own way.',
       'actor.cat': 'Pet Ginger',
       'actor.pugovka': 'Say hi to Button',
-      'actor.mochi': 'Wake Mochi up',
+      'actor.teddy': 'Wake Teddy up',
       'actor.yarn': 'Roll the yarn',
       'now.label': 'Right now:',
       'now.morning': 'Button is copying the news into her notebook. Third time already.',
       'now.day': 'Ginger has claimed the square of sunshine and isn’t moving.',
-      'now.evening': 'Mochi woke up for tea, heard the news and approved.',
+      'now.evening': 'Teddy woke up for tea, heard the news and approved.',
       'now.night': 'Everyone’s asleep. The news still stands.',
       'say.cat': ['Prrr. Confirmed.', 'KaZzak моггает confused. I saw it.', 'Keep petting, it’s part of the procedure.', 'Prrr. No doubts.'],
       'say.pugovka': ['Oh! I was just writing down the news.', 'Item “confirm” — done!', 'I recorded everything. Three times.', 'Witness signature added!'],
-      'say.mochi': ['…confirmed… five more minutes…', 'Mm? KaZzak is mogging again? Good.', 'Zzz… biscuit… confirmed…', 'I’m not asleep. I’m witnessing with my eyes closed.'],
+      'say.teddy': ['…confirmed… five more minutes…', 'Mm? KaZzak is mogging again? Good.', 'Zzz… biscuit… confirmed…', 'I’m not asleep. I’m witnessing with my eyes closed.'],
       'say.yarn': ['I’m not looking at the yarn. I’m looking at the news.', 'The yarn rolled away. The news stayed.'],
       'toast.pet': 'The kitty got a hug and is purring at the top of the page.',
 
@@ -192,7 +192,7 @@
       'wi.lede': 'Each one gave a statement. Tap a portrait to ask a witness a question.',
       'name.cat': 'Ginger',
       'name.pugovka': 'Button',
-      'name.mochi': 'Mochi',
+      'name.teddy': 'Teddy',
       'facts.whereM': 'Seen at',
       'facts.whereF': 'Seen at',
       'facts.sign': 'Look for',
@@ -206,11 +206,11 @@
       'card.pugovka.quote': '“Added to my list: KaZzak моггает confused. Item done.”',
       'card.pugovka.where': 'by the mug, with a clipboard and a pencil',
       'card.pugovka.sign': 'a yellow pinafore with one big button',
-      'card.mochi.btn': 'Wake up',
-      'card.mochi.role': 'Witness #3 · mochi',
-      'card.mochi.quote': '“Woke up for this. Confirmed, going back to sleep.”',
-      'card.mochi.where': 'the yellow cushion, nearly asleep',
-      'card.mochi.sign': 'a leaf instead of a hat',
+      'card.teddy.btn': 'Wake up',
+      'card.teddy.role': 'Witness #3 · teddy bear',
+      'card.teddy.quote': '“Woke up for this. Confirmed, going back to sleep.”',
+      'card.teddy.where': 'the yellow cushion, nearly asleep',
+      'card.teddy.sign': 'a pink bow tie and a heart patch',
 
       'cu.eyebrow': 'Cuteness level',
       'cu.title': 'How cute is it?',
@@ -239,7 +239,7 @@
       'no.placeholder': 'A note will appear here. Press “Get a note”.',
       'no.w.cat': 'short and to the point',
       'no.w.pugovka': 'in lists, with care',
-      'no.w.mochi': 'sleepy but wise',
+      'no.w.teddy': 'sleepy but wise',
       'no.btn': 'Get a note',
       'no.count': 'Read: {n} of {total}',
       'no.all': 'All {total} read. Starting the second round.',
@@ -259,7 +259,7 @@
         'If something is lost, it will turn up. I even found my other mitten.',
         'You don’t need the whole plan. Just the next step.'
       ],
-      'notes.mochi': [
+      'notes.teddy': [
         'Rest isn’t a reward. It’s part of the plan. Zzz.',
         'Anything that can be done later can be done later.',
         'Tea tastes better when you drink it slowly. I checked.',
@@ -355,7 +355,7 @@
     }
     root.dataset.theme = theme;
     themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
-    themeMeta.setAttribute('content', theme === 'dark' ? '#141110' : '#f7f3ec');
+    themeMeta.setAttribute('content', theme === 'dark' ? '#141110' : '#fcf3f3');
     if (persist) store.set('kz-theme', theme);
   }
 
@@ -457,7 +457,7 @@
   const actors = {
     cat: $('.actor--cat'),
     pugovka: $('.actor--pugovka'),
-    mochi: $('.actor--mochi'),
+    teddy: $('.actor--teddy'),
     yarn: $('.actor--yarn')
   };
   let bubbleTimer;
@@ -511,9 +511,9 @@
     if (fromOutside && !inView(scene)) toast(t('toast.pet'));
   }
 
-  function wakeMochi(el) {
+  function wakeTeddy(el) {
     react(el, 'is-awake', 2400);
-    if (el === actors.mochi) react(scene, 'mochi-awake', 2400);
+    if (el === actors.teddy) react(scene, 'teddy-awake', 2400);
   }
 
   actors.cat.addEventListener('click', () => petCat(false));
@@ -521,9 +521,9 @@
     react(actors.pugovka, 'is-startled', 1300);
     say('pugovka', pick('say.pugovka'));
   });
-  actors.mochi.addEventListener('click', () => {
-    wakeMochi(actors.mochi);
-    say('mochi', pick('say.mochi'));
+  actors.teddy.addEventListener('click', () => {
+    wakeTeddy(actors.teddy);
+    say('teddy', pick('say.teddy'));
   });
   actors.yarn.addEventListener('click', () => {
     if (!calm()) react(actors.yarn, 'is-rolling', 2400);
@@ -607,7 +607,7 @@
   const portraitReactions = {
     cat: (el) => react(el, 'is-purring', 1900),
     pugovka: (el) => react(el, 'is-startled', 1300),
-    mochi: (el) => wakeMochi(el)
+    teddy: (el) => wakeTeddy(el)
   };
   $$('.portrait').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -699,7 +699,7 @@
   /* ---------------------------------------------------------
      Записки
      --------------------------------------------------------- */
-  const AUTHORS = ['cat', 'pugovka', 'mochi'];
+  const AUTHORS = ['cat', 'pugovka', 'teddy'];
   const NOTES = [];
   AUTHORS.forEach((a) => { for (let i = 0; i < 6; i += 1) NOTES.push({ author: a, i }); });
   const noteEl = $('#note');

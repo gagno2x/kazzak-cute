@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 224" class="art art-teddy">
+  <title>Тедди</title>
+  <!-- Тедди: плюшевый мишка-соня. Розовая бабочка, заплатка-сердечко на животе, мягкие подушечки на лапах. -->
+
+  <!-- Уши -->
+  <g class="td-ears">
+    <circle cx="60" cy="44" r="24" fill="#c98b5b" stroke="#2f2019" stroke-width="3.5"/>
+    <circle cx="160" cy="44" r="24" fill="#c98b5b" stroke="#2f2019" stroke-width="3.5"/>
+    <circle cx="62" cy="47" r="13" fill="#f3cfa8"/>
+    <circle cx="158" cy="47" r="13" fill="#f3cfa8"/>
+  </g>
+
+  <!-- Тело -->
+  <g class="td-body">
+    <path d="M110 108 C 62 108, 46 150, 50 182 C 54 210, 80 214, 110 214 C 140 214, 166 210, 170 182 C 174 150, 158 108, 110 108 Z" fill="#c98b5b" stroke="#2f2019" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="110" cy="174" rx="35" ry="31" fill="#f3cfa8"/>
+    <path d="M110 186 C 98 178, 94 170, 98 164 C 102 158, 108 160, 110 165 C 112 160, 118 158, 122 164 C 126 170, 122 178, 110 186 Z" fill="#f29bb3" stroke="#2f2019" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M110 192 C 92 182, 86 170, 92 160 C 98 151, 106 154, 110 159 C 114 154, 122 151, 128 160 C 134 170, 128 182, 110 192 Z" fill="none" stroke="#2f2019" stroke-width="1.6" stroke-dasharray="3 3" opacity=".6"/>
+  </g>
+
+  <!-- Лапки -->
+  <g class="td-arm-l"><ellipse cx="56" cy="152" rx="15" ry="25" transform="rotate(22 56 152)" fill="#c98b5b" stroke="#2f2019" stroke-width="3.2"/></g>
+  <g class="td-arm-r"><ellipse cx="164" cy="152" rx="15" ry="25" transform="rotate(-22 164 152)" fill="#c98b5b" stroke="#2f2019" stroke-width="3.2"/></g>
+  <g class="td-feet">
+    <ellipse cx="74" cy="204" rx="23" ry="16" fill="#c98b5b" stroke="#2f2019" stroke-width="3.2"/>
+    <ellipse cx="146" cy="204" rx="23" ry="16" fill="#c98b5b" stroke="#2f2019" stroke-width="3.2"/>
+    <ellipse cx="74" cy="207" rx="11" ry="8" fill="#f3cfa8"/>
+    <ellipse cx="146" cy="207" rx="11" ry="8" fill="#f3cfa8"/>
+    <g fill="#f3cfa8"><circle cx="63" cy="196" r="3.6"/><circle cx="74" cy="193" r="3.6"/><circle cx="85" cy="196" r="3.6"/><circle cx="135" cy="196" r="3.6"/><circle cx="146" cy="193" r="3.6"/><circle cx="157" cy="196" r="3.6"/></g>
+  </g>
+
+  <!-- Голова -->
+  <g class="td-head">
+    <ellipse cx="110" cy="80" rx="58" ry="50" fill="#c98b5b" stroke="#2f2019" stroke-width="3.5"/>
+    <path d="M150 46 l8 -3 M152 40 l3 8 M157 38 l3 8" stroke="#2f2019" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="110" cy="99" rx="25" ry="19" fill="#f3cfa8"/>
+    <ellipse cx="74" cy="96" rx="10" ry="5.5" fill="#f29bb3" opacity=".75"/>
+    <ellipse cx="146" cy="96" rx="10" ry="5.5" fill="#f29bb3" opacity=".75"/>
+
+    <g class="td-sleep">
+      <path d="M77 76 C 82 82, 92 82, 97 76 M123 76 C 128 82, 138 82, 143 76" fill="none" stroke="#2f2019" stroke-width="3.2" stroke-linecap="round"/>
+      <circle class="td-bubble" cx="128" cy="106" r="5.5" fill="#ffffff" fill-opacity=".7" stroke="#2f2019" stroke-width="1.6"/>
+    </g>
+    <g class="td-awake">
+      <circle cx="87" cy="76" r="6.5" fill="#2f2019"/>
+      <circle cx="133" cy="76" r="6.5" fill="#2f2019"/>
+      <circle cx="85" cy="73.6" r="2.2" fill="#fffaf0"/>
+      <circle cx="131" cy="73.6" r="2.2" fill="#fffaf0"/>
+    </g>
+
+    <ellipse cx="110" cy="91" rx="8.5" ry="6" fill="#2f2019"/>
+    <ellipse cx="107.5" cy="89" rx="2.6" ry="1.6" fill="#fffaf0" opacity=".85"/>
+    <path d="M110 97 V 101 M110 101 C 106 106, 100 105, 98 101 M110 101 C 114 106, 120 105, 122 101" fill="none" stroke="#2f2019" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Бабочка -->
+  <g class="td-bow">
+    <path d="M110 128 L 88 116 C 82 114, 80 120, 80 128 C 80 136, 82 142, 88 140 Z" fill="#f29bb3" stroke="#2f2019" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M110 128 L 132 116 C 138 114, 140 120, 140 128 C 140 136, 138 142, 132 140 Z" fill="#f29bb3" stroke="#2f2019" stroke-width="2.8" stroke-linejoin="round"/>
+    <rect x="102" y="121" width="16" height="14" rx="5" fill="#e0688c" stroke="#2f2019" stroke-width="2.8"/>
+    <g fill="#fffaf0"><circle cx="89" cy="124" r="1.8"/><circle cx="90" cy="133" r="1.8"/><circle cx="131" cy="124" r="1.8"/><circle cx="130" cy="133" r="1.8"/></g>
+  </g>
+</svg>

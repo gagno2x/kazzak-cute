@@ -19,17 +19,17 @@
 /* ---------- Цветовые роли ---------- */
 :root,
 [data-theme="light"] {
-  --bg: #f7f3ec;            /* фон */
+  --bg: #fcf3f3;            /* фон */
   --surface: #ffffff;       /* карточки */
-  --surface-2: #efe8dc;     /* полоса, подложки */
+  --surface-2: #f8e5e7;     /* полоса, подложки */
   --ink: #1c1714;           /* основной текст */
   --ink-2: #5f5249;         /* вторичный текст */
   --line: rgba(28, 23, 20, .12);
   --line-strong: rgba(28, 23, 20, .28);
-  --accent: #c8325f;        /* главное действие */
-  --accent-hover: #b02a53;
+  --accent: #c9356a;        /* главное действие */
+  --accent-hover: #b02c5c;
   --on-accent: #ffffff;
-  --accent-soft: #f8dbe3;
+  --accent-soft: #fbdbe6;
   --green: #2f6f4e;         /* ссылки, успех */
   --lemon: #f5cb4a;         /* маркер */
   --focus: #2f6f4e;
@@ -40,10 +40,10 @@
   --shadow-md: 0 2px 4px rgba(28, 23, 20, .05), 0 18px 40px -18px rgba(28, 23, 20, .28);
   --spot-k: #f9e7b8;
   --spot-p: #dcebd9;
-  --spot-m: #f8dfdc;
+  --spot-t: #f8dfdc;
   /* сцена */
-  --wall: #f1e6d1;
-  --wall-dot: #e6d7bb;
+  --wall: #f8e6e3;
+  --wall-dot: #f0d3d2;
   --sky: #cfe3d9;
   --city: #b8cdbd;
   --frame: #ead3aa;
@@ -79,7 +79,7 @@
   --shadow-md: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 44px -18px rgba(0, 0, 0, .7);
   --spot-k: #4a3c1d;
   --spot-p: #26372b;
-  --spot-m: #482a30;
+  --spot-t: #482a30;
   --wall: #2a2430;
   --wall-dot: #332c3a;
   --sky: #24304a;
@@ -458,7 +458,7 @@ main:focus { outline: none; }
 
 .actor--pugovka { left: 12.5%; width: 22.5%; bottom: 23.3%; z-index: 2; }
 .actor--cat     { left: 31.25%; width: 37.5%; bottom: 23.3%; z-index: 3; }
-.actor--mochi   { left: 66.25%; width: 22.5%; bottom: 26.4%; z-index: 2; }
+.actor--teddy   { left: 65.5%; width: 24%; bottom: 27.6%; z-index: 2; }
 .actor--yarn    { left: 30%; width: 8.75%; bottom: 20.5%; z-index: 4; }
 
 .zzz {
@@ -480,7 +480,7 @@ main:focus { outline: none; }
   35%, 70% { opacity: .9; transform: translateY(-4px); }
   100% { opacity: 0; transform: translateY(-12px); }
 }
-.scene.mochi-awake .zzz { visibility: hidden; }
+.scene.teddy-awake .zzz { visibility: hidden; }
 
 .bubble {
   position: absolute;
@@ -502,7 +502,7 @@ main:focus { outline: none; }
 .bubble.is-on { opacity: 1; transform: none; }
 .bubble--cat, .bubble--yarn { left: 55%; top: 6%; }
 .bubble--pugovka { left: 3%; top: 10%; }
-.bubble--mochi { right: 3%; top: 18%; border-radius: 18px 18px 6px 18px; }
+.bubble--teddy { right: 3%; top: 18%; border-radius: 18px 18px 6px 18px; }
 
 .stamp {
   position: absolute;
@@ -610,12 +610,17 @@ main:focus { outline: none; }
   75% { transform: translateY(-2%); }
 }
 
-.art-mochi .mo-awake { opacity: 0; }
-.art-mochi .mo-bubble { transform-box: fill-box; transform-origin: 0% 50%; animation: snore 3.6s ease-in-out infinite; }
+.art-teddy .td-awake { opacity: 0; }
+.art-teddy .td-bubble { transform-box: fill-box; transform-origin: 0% 50%; animation: snore 3.6s ease-in-out infinite; }
 @keyframes snore { 50% { transform: scale(1.45); } }
-.is-awake .mo-sleep { opacity: 0; }
-.is-awake .mo-awake { opacity: 1; }
+.is-awake .td-sleep { opacity: 0; }
+.is-awake .td-awake { opacity: 1; }
 .is-awake > .actor__art, .is-awake > .portrait__art { animation: wobble .7s var(--ease); }
+.art-teddy .td-arm-l, .art-teddy .td-arm-r { transform-box: fill-box; transition: transform .3s var(--spring); }
+.art-teddy .td-arm-l { transform-origin: 80% 20%; }
+.art-teddy .td-arm-r { transform-origin: 20% 20%; }
+.is-awake .td-arm-l { transform: rotate(38deg); }
+.is-awake .td-arm-r { transform: rotate(-38deg); }
 @keyframes wobble {
   20% { transform: scale(1.08, .9); }
   45% { transform: scale(.95, 1.06); }
@@ -686,7 +691,7 @@ main:focus { outline: none; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .card--cat { --spot: var(--spot-k); }
 .card--pugovka { --spot: var(--spot-p); }
-.card--mochi { --spot: var(--spot-m); }
+.card--teddy { --spot: var(--spot-t); }
 
 .portrait {
   position: relative;
@@ -723,7 +728,6 @@ main:focus { outline: none; }
   transform-origin: 50% 100%;
 }
 .portrait__art > svg, .portrait__art > img { display: block; width: auto; height: 100%; max-width: 100%; }
-.card--mochi .portrait__art { inset: 26% 10% 8%; }
 .portrait:hover .portrait__art { transform: translateY(-4px) scale(1.02); }
 .portrait__tag {
   position: absolute;
@@ -929,8 +933,8 @@ main:focus { outline: none; }
 .avatar--cat > span { width: 190%; left: -45%; top: -14%; }
 .avatar--pugovka { background: var(--spot-p); }
 .avatar--pugovka > span { width: 200%; left: -50%; top: -66%; }
-.avatar--mochi { background: var(--spot-m); }
-.avatar--mochi > span { width: 150%; left: -25%; top: -14%; }
+.avatar--teddy { background: var(--spot-t); }
+.avatar--teddy > span { width: 200%; left: -50%; top: -22%; }
 
 .notes__side {
   padding: clamp(22px, 3vw, 32px);
