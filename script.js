@@ -1,4 +1,4 @@
-/* KaZzak моггает вику — интерактив, тема и язык */
+/* KaZzak моггает confused — интерактив, тема и язык */
 (() => {
   'use strict';
 
@@ -21,12 +21,12 @@
 
   /* =========================================================
      Тексты на двух языках.
-     Главная фраза «KaZzak моггает вику» не переводится.
+     Главная фраза «KaZzak моггает confused» не переводится.
      ========================================================= */
   const NB = ' ';
   const I18N = {
     ru: {
-      'meta.desc': 'Розовая мини-страничка с котиками, сердечками и самой важной новостью дня: KaZzak моггает вику.',
+      'meta.desc': 'Розовая мини-страничка с котиками, сердечками и самой важной новостью дня: KaZzak моггает confused.',
       skip: 'Перейти к содержимому',
       'nav.aria': 'Основная навигация',
       'nav.home': 'Главная',
@@ -102,7 +102,7 @@
         'Сегодня ты официально заслуживаешь печеньку. Даже две печеньки.',
         'Котик посмотрел на тебя и медленно моргнул. Это высшая кошачья награда.',
         'Твоя улыбка подзаряжает солнышко. Оно просило передать спасибо.',
-        'Новость часа: KaZzak моггает вику, а ты сегодня просто солнышко.',
+        'Новость часа: KaZzak моггает confused, а ты сегодня просто солнышко.',
         'Зайка всё проверил: твоя крутость превышает норму в семь раз.',
         'Если стало грустно' + NB + '— представь хомячка, который пытается зевнуть. Вот, уже лучше.',
         'Облачко за окном сделано в форме сердечка специально для тебя. Ну, почти.',
@@ -117,7 +117,7 @@
       ]
     },
     en: {
-      'meta.desc': 'A pink little page with kittens, hearts and the most important news of the day: KaZzak моггает вику.',
+      'meta.desc': 'A pink little page with kittens, hearts and the most important news of the day: KaZzak моггает confused.',
       skip: 'Skip to content',
       'nav.aria': 'Main navigation',
       'nav.home': 'Home',
@@ -193,7 +193,7 @@
         'Today you officially deserve a cookie. Two cookies, even.',
         'A kitten looked at you and slowly blinked. That’s the highest cat award.',
         'Your smile recharges the sun. It asked us to say thank you.',
-        'Breaking news: KaZzak моггает вику, and you are simply sunshine today.',
+        'Breaking news: KaZzak моггает confused, and you are simply sunshine today.',
         'Bunny double-checked: your coolness is seven times above normal.',
         'Feeling sad? Picture a hamster trying to yawn. See, better already.',
         'The cloud outside was shaped like a heart just for you. Well, almost.',
