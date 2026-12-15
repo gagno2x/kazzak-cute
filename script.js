@@ -280,6 +280,64 @@
     }
   };
 
+  /* Тексты блока «Главные герои» */
+  Object.assign(I18N.ru, {
+    'nav.heroes': 'Герои',
+    'he.eyebrow': 'Главные герои',
+    'he.title': 'KaZzak и confused можно погладить',
+    'he.lede': 'А ещё поцеловать, обнять и похвалить. Каждый отвечает по-своему — и всё считается.',
+    'he.kazzak.role': 'Тот, кто моггает',
+    'he.confused.role': 'Тот, кого моггают',
+    'he.kazzak.idle': 'KaZzak ждёт внимания, но виду не подаёт.',
+    'he.confused.idle': 'confused немного растерянно смотрит. Самое время для нежностей.',
+    'act.pet': 'Погладить',
+    'act.kiss': 'Поцеловать',
+    'act.praise': 'Похвалить',
+    'act.hug': 'Обнять',
+    'act.both': 'Обнять обоих',
+    'st.pet': 'погладили',
+    'st.kiss': 'поцеловали',
+    'st.praise': 'похвалили',
+    'st.hug': 'обняли',
+    'both.none': 'Обнимашек на двоих пока не было.',
+    'both.count': 'Обнимашек на двоих: {n}.',
+    'r.kazzak.pet': ['KaZzak довольно щурится.', 'KaZzak делает вид, что ему всё равно. Ему не всё равно.', 'Погладили — и KaZzak моггает ещё увереннее.', 'KaZzak подставил макушку. Это высшая степень доверия.'],
+    'r.kazzak.kiss': ['Чмок засчитан. KaZzak слегка покраснел.', 'KaZzak принял поцелуй с достоинством. И попросил ещё один.', 'Поцелуй доставлен. Свидетели отвернулись из вежливости.', 'Чмок в щёчку! Корона съехала набок.'],
+    'r.kazzak.praise': ['«Ты лучший». KaZzak и так знал, но приятно.', 'Похвала принята. Моггинг +10.', 'KaZzak кивнул: «Справедливо».', 'Корона засияла чуть ярче.'],
+    'r.confused.pet': ['confused перестаёт быть confused. Почти.', 'Погладили — и сразу стало понятнее.', 'confused тихонько мурлычет. Неожиданно, но мило.', 'confused подставляет голову. Ещё, пожалуйста.'],
+    'r.confused.kiss': ['Чмок! Теперь confused смущается ещё сильнее.', 'Поцелуй в щёчку доставлен. confused улыбается.', 'confused покраснел до ушей и прячет улыбку.', 'От поцелуя вопросительный знак стал совсем маленьким.'],
+    'r.confused.hug': ['Обнимашки засчитаны. Тепло и уютно.', 'Тедди тоже пришёл обниматься.', 'confused обняли — всё стало чуть менее запутанным.', 'Крепкие обнимашки. Растерянность отступает.'],
+    'r.both': ['KaZzak и confused обнялись. Свидетели аплодируют лапками.', 'Обнимашки на двоих! Пуговка записала это в список.', 'Обняли обоих. Милометр зашкаливает.', 'Тедди прослезился от умиления.']
+  });
+  Object.assign(I18N.en, {
+    'nav.heroes': 'Heroes',
+    'he.eyebrow': 'Main characters',
+    'he.title': 'You can pet KaZzak and confused',
+    'he.lede': 'And kiss, hug and praise them too. Each one reacts in their own way — and it all counts.',
+    'he.kazzak.role': 'The one who mogs',
+    'he.confused.role': 'The one being mogged',
+    'he.kazzak.idle': 'KaZzak wants attention but won’t show it.',
+    'he.confused.idle': 'confused looks a little lost. Perfect time for some tenderness.',
+    'act.pet': 'Pet',
+    'act.kiss': 'Kiss',
+    'act.praise': 'Praise',
+    'act.hug': 'Hug',
+    'act.both': 'Hug them both',
+    'st.pet': 'petted',
+    'st.kiss': 'kissed',
+    'st.praise': 'praised',
+    'st.hug': 'hugged',
+    'both.none': 'No double hugs yet.',
+    'both.count': 'Double hugs: {n}.',
+    'r.kazzak.pet': ['KaZzak squints happily.', 'KaZzak pretends not to care. He cares.', 'One pet later, KaZzak mogs even harder.', 'KaZzak offers the top of his head. Maximum trust.'],
+    'r.kazzak.kiss': ['Kiss counted. KaZzak blushes a little.', 'KaZzak accepts the kiss with dignity. And asks for another.', 'Kiss delivered. The witnesses politely looked away.', 'A kiss on the cheek! The crown slipped sideways.'],
+    'r.kazzak.praise': ['“You’re the best.” KaZzak knew, but it’s nice to hear.', 'Praise accepted. Mogging +10.', 'KaZzak nods: “Fair.”', 'The crown shines a little brighter.'],
+    'r.confused.pet': ['confused is becoming less confused. Almost.', 'One pet and everything is clearer.', 'confused is quietly purring. Unexpected, but cute.', 'confused leans in. More, please.'],
+    'r.confused.kiss': ['Smooch! Now confused is even more flustered.', 'A kiss on the cheek, delivered. confused smiles.', 'confused blushes to the ears and hides a smile.', 'After the kiss, the question mark got really small.'],
+    'r.confused.hug': ['Hug counted. Warm and cosy.', 'Teddy came over to join the hug.', 'confused got a hug — things feel a bit less tangled.', 'A big squeeze. The confusion is fading.'],
+    'r.both': ['KaZzak and confused hugged. The witnesses clap their paws.', 'A double hug! Button added it to her list.', 'Hugged them both. The cute-o-meter is off the charts.', 'Teddy got teary from all the cuteness.']
+  });
+
   let lang = root.lang === 'en' ? 'en' : 'ru';
   const dict = () => I18N[lang];
 
@@ -388,6 +446,7 @@
     renderMeter();
     renderNote();
     renderPawCount();
+    renderHeroes();
     if (persist) store.set('kz-lang', next);
   }
 
@@ -427,7 +486,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top', 'witnesses', 'cute', 'notes', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    ['top', 'heroes', 'witnesses', 'cute', 'notes', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 
     const rio = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); } });
@@ -804,6 +863,87 @@
     }
     react($('.final__cat'), 'is-purring', 1900);
     renderPawCount();
+  });
+
+  /* ---------------------------------------------------------
+     Главные герои: погладить, поцеловать, обнять, похвалить
+     --------------------------------------------------------- */
+  const FX_ICON = { pet: 'i-paw', kiss: 'i-kiss', praise: 'i-star', hug: 'i-heart' };
+  const REACT_CLASS = { pet: 'is-pet', kiss: 'is-kissed', praise: 'is-praised', hug: 'is-hugged' };
+  const heroes = {};
+  $$('.hcard').forEach((card) => {
+    const person = card.dataset.person;
+    heroes[person] = { card, counts: {}, said: null, acts: $$('.chip', card).map((c) => c.dataset.act) };
+    heroes[person].acts.forEach((a) => { heroes[person].counts[a] = 0; });
+  });
+  let bothCount = 0;
+  let bothSaid = null;
+
+  function burst(card, act, n = 6) {
+    if (calm()) return;
+    const top = $('.hcard__top', card);
+    const mono = $('.mono', card);
+    if ($$('.fx', card).length > 12) return;
+    const cr = card.getBoundingClientRect();
+    const mr = mono.getBoundingClientRect();
+    for (let i = 0; i < n; i += 1) {
+      const f = document.createElement('span');
+      f.className = 'fx';
+      f.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#${FX_ICON[act]}"/></svg>`;
+      f.style.left = `${mr.left - cr.left + mr.width / 2 - 11 + (Math.random() - .5) * 50}px`;
+      f.style.top = `${mr.top - cr.top + mr.height / 3}px`;
+      f.style.setProperty('--dx', `${(Math.random() - .5) * 120}px`);
+      f.style.setProperty('--r', `${(Math.random() - .5) * 50}deg`);
+      f.style.animationDelay = `${i * 70}ms`;
+      const done = () => f.remove();
+      f.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 2000);
+      card.appendChild(f);
+    }
+  }
+
+  function renderHeroes() {
+    Object.keys(heroes).forEach((person) => {
+      const h = heroes[person];
+      const name = person === 'kazzak' ? 'KaZzak' : 'confused';
+      $$('.chip', h.card).forEach((c) => c.setAttribute('aria-label', `${t(`act.${c.dataset.act}`)} ${name}`));
+      $('.hcard__say', h.card).textContent = h.said ? list(`r.${person}.${h.said.act}`)[h.said.i] : t(`he.${person}.idle`);
+      $('.hcard__stats', h.card).textContent = h.acts.map((a) => `${t(`st.${a}`)}: ${h.counts[a]}`).join(' · ');
+    });
+    $('#bothSay').textContent = bothCount
+      ? `${list('r.both')[bothSaid]} ${t('both.count', { n: bothCount })}`
+      : t('both.none');
+  }
+
+  function doAct(person, act, chip) {
+    const h = heroes[person];
+    h.counts[act] += 1;
+    pick(`r.${person}.${act}`);
+    h.said = { act, i: lastPick[`r.${person}.${act}`] };
+    react(h.card, REACT_CLASS[act], act === 'kiss' ? 1800 : 1100);
+    if (chip) react(chip, 'is-pop', 400);
+    burst(h.card, act);
+    renderHeroes();
+  }
+
+  $$('.hcard').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (chip) doAct(card.dataset.person, chip.dataset.act, chip);
+    });
+  });
+
+  $('#hugBoth').addEventListener('click', () => {
+    bothCount += 1;
+    pick('r.both');
+    bothSaid = lastPick['r.both'];
+    Object.keys(heroes).forEach((person) => {
+      const h = heroes[person];
+      if ('hug' in h.counts) h.counts.hug += 1;
+      react(h.card, 'is-hugged', 1100);
+      burst(h.card, 'hug', 5);
+    });
+    renderHeroes();
   });
 
   /* ---------------------------------------------------------
