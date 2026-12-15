@@ -30,6 +30,7 @@
   --accent-hover: #b02c5c;
   --on-accent: #ffffff;
   --accent-soft: #fbdbe6;
+  --accent-ink: #b02c5c;     /* акцентный текст на розовой подложке */
   --green: #2f6f4e;         /* ссылки, успех */
   --lemon: #f5cb4a;         /* маркер */
   --focus: #2f6f4e;
@@ -659,7 +660,7 @@ main:focus { outline: none; }
   padding: .4em .6em;
   font-family: var(--mono);
   letter-spacing: 0;
-  color: var(--accent);
+  color: var(--accent-ink, var(--accent));
   background: var(--accent-soft);
   border-radius: 999px;
 }
