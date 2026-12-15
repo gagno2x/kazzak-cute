@@ -4,421 +4,239 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KaZzak моггает confused</title>
-  <meta name="description" content="Официальное заявление: KaZzak моггает confused. Подтверждено тремя свидетелями — котом, зайчихой и мишкой.">
-  <meta name="theme-color" content="#fcf3f3">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Вечерняя история в картинках: рыжий кот KaZzak, растерянный зайчик confused и сонный мишка Тедди.">
+  <meta name="theme-color" content="#f5efe3">
+  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
   <script>
+    /* Тема и язык до отрисовки, чтобы страница не мигала. По умолчанию — светлая тема и русский язык. */
     (function () {
-      var d = document.documentElement, s = null, th = null, lg = null;
-      try { s = window.localStorage; th = s.getItem('kz-theme'); lg = s.getItem('kz-lang'); } catch (e) {}
-      if (th !== 'light' && th !== 'dark') th = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      d.setAttribute('data-theme', th);
-      if (lg === 'en' || lg === 'ru') d.lang = lg;
-      d.className += ' js';
+      var th = null, lg = null;
+      try { th = localStorage.getItem('kz-theme'); lg = localStorage.getItem('kz-lang'); } catch (e) {}
+      var root = document.documentElement;
+      root.setAttribute('data-theme', th === 'dark' ? 'dark' : 'light');
+      root.lang = lg === 'en' ? 'en' : 'ru';
+      root.classList.add('js');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
-  <!-- Иконки -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-kz" viewBox="0 0 48 48">
-      <path d="M10 22 L7 5 L21 12 Z" fill="#d98a52" stroke="#2f2019" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M27 12 L41 5 L40.2 11 L37.6 12.4 L39.6 15 L38 22 Z" fill="#d98a52" stroke="#2f2019" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M8 26 C 7 15, 15 10, 24 10 C 33 10, 41 15, 40 26 C 42 28, 41 32, 38 32 C 35 38, 30 41, 24 41 C 18 41, 13 38, 10 32 C 7 32, 6 28, 8 26 Z" fill="#d98a52" stroke="#2f2019" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M20 15 l2 3.4 l2 -2.4 l2 2.4 l2 -3.4" fill="none" stroke="#b8663a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <ellipse cx="24" cy="32" rx="6" ry="4.2" fill="#fbf1dc"/>
-      <ellipse cx="18" cy="25" rx="3.4" ry="3" fill="#f2c94c" stroke="#2f2019" stroke-width="1.4"/>
-      <ellipse cx="30" cy="25" rx="3.4" ry="3" fill="#f2c94c" stroke="#2f2019" stroke-width="1.4"/>
-      <circle cx="18" cy="25.6" r="1.2" fill="#2f2019"/><circle cx="30" cy="25.6" r="1.2" fill="#2f2019"/>
-      <path d="M14.4 24.6 C 16 22.6, 20 22.6, 21.6 24.6 M26.4 24.6 C 28 22.6, 32 22.6, 33.6 24.6" fill="#d98a52" stroke="#2f2019" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M22.4 29.6 h3.2 l-1.6 1.9 z" fill="#d9707e" stroke="#2f2019" stroke-width="1.2" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-paw" viewBox="0 0 32 32">
-      <path d="M16 30 C 9.5 30, 7 26.5, 8.5 23 C 10 19.5, 13 18, 16 18 C 19 18, 22 19.5, 23.5 23 C 25 26.5, 22.5 30, 16 30 Z" fill="currentColor"/>
-      <ellipse cx="6.5" cy="15" rx="3" ry="4" transform="rotate(-20 6.5 15)" fill="currentColor"/>
-      <ellipse cx="12.5" cy="8.5" rx="3.2" ry="4.2" transform="rotate(-6 12.5 8.5)" fill="currentColor"/>
-      <ellipse cx="19.5" cy="8.5" rx="3.2" ry="4.2" transform="rotate(6 19.5 8.5)" fill="currentColor"/>
-      <ellipse cx="25.5" cy="15" rx="3" ry="4" transform="rotate(20 25.5 15)" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-heart" viewBox="0 0 32 32">
-      <path d="M16 28 C 6 21, 3 15, 5.5 10 C 8 5.5, 13.5 5.5, 16 10 C 18.5 5.5, 24 5.5, 26.5 10 C 29 15, 26 21, 16 28 Z" fill="currentColor" stroke="#2f2019" stroke-width="2.2" stroke-linejoin="round"/>
-    </symbol>
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-sun" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g>
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </symbol>
     <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20 14.5 A 8.2 8.2 0 1 1 9.5 4 A 6.6 6.6 0 0 0 20 14.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     </symbol>
     <symbol id="i-down" viewBox="0 0 24 24">
-      <path d="M12 4 v15 M6 13 l6 6 6 -6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24">
-      <path d="M5 12.5 l4.5 4.5 L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <symbol id="i-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24">
-      <path d="M4 7h16 M4 12h16 M4 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-close" viewBox="0 0 24 24">
-      <path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 16 A 8.5 8.5 0 0 1 20.5 16"/><path d="M12 16 L16.5 9.5"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></g>
-    </symbol>
-    <symbol id="i-kiss" viewBox="0 0 32 32">
-      <path d="M3 15 C 7 9, 11 8, 16 12 C 21 8, 25 9, 29 15 C 24 15.5, 20 16, 16 16 C 12 16, 8 15.5, 3 15 Z" fill="currentColor"/>
-      <path d="M3.5 16 C 8 17.6, 12 18.4, 16 18.4 C 20 18.4, 24 17.6, 28.5 16 C 25 23, 20 26, 16 26 C 12 26, 7 23, 3.5 16 Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-star" viewBox="0 0 32 32">
-      <path d="M16 3 L19.8 11.6 L29 12.4 L22 18.6 L24.2 27.8 L16 23 L7.8 27.8 L10 18.6 L3 12.4 L12.2 11.6 Z" fill="currentColor" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-crown" viewBox="0 0 32 32">
-      <path d="M4 24 L5.5 9 L12 16 L16 5.5 L20 16 L26.5 9 L28 24 Z" fill="currentColor" stroke="#2f2019" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="4" y="24" width="24" height="4" rx="1.5" fill="currentColor" stroke="#2f2019" stroke-width="2"/>
-    </symbol>
-    <symbol id="i-hug" viewBox="0 0 24 24">
-      <path d="M12 20 C 6 16, 3 12.5, 4.5 9 C 6 6, 9.5 6, 12 9 C 14.5 6, 18 6, 19.5 9 C 21 12.5, 18 16, 12 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M2 13 C 3 18, 7 21, 12 21.5 C 17 21, 21 18, 22 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-note" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3.5 h10 l4 4 V20.5 H5 Z"/><path d="M15 3.5 v4 h4 M8.5 11.5 h7 M8.5 15 h5"/></g>
+    <symbol id="i-lamp" viewBox="0 0 24 24">
+      <path d="M8 3h8l3 8H5l3-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M12 11v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="16.5" r="2.5" fill="currentColor"/>
+      <path d="M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     </symbol>
   </svg>
 
-  <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержанию</a>
 
-  <header class="topbar" id="topbar">
-    <div class="topbar__in wrap">
-      <a class="brand" href="#top" data-i18n-attr="aria-label:brand.label" aria-label="KaZzak — в начало страницы">
-        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#i-kz"/></svg>
+  <header class="head">
+    <div class="wrap head__in">
+      <a class="brand" href="#top" aria-label="KaZzak — в начало" data-i18n-attr="aria-label:brand.label">
+        <img class="brand__mark" src="favicon.svg?v=5" width="32" height="32" alt="">
         <span class="brand__name">KaZzak</span>
       </a>
 
-      <nav class="nav" id="siteNav" data-i18n-attr="aria-label:nav.label" aria-label="Разделы">
-        <ul class="nav__list">
-          <li><a href="#heroes" data-i18n="nav.heroes">Герои</a></li>
-          <li><a href="#witnesses" data-i18n="nav.witnesses">Свидетели</a></li>
-          <li><a href="#cute" data-i18n="nav.cute">Милота</a></li>
-          <li><a href="#notes" data-i18n="nav.notes">Записки</a></li>
-          <li><a href="#final" data-i18n="nav.final">Финал</a></li>
-        </ul>
-        <button class="btn btn--small nav__pet" type="button" data-pet>
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
-          <span data-i18n="pet">Обнять котика</span>
-        </button>
+      <nav class="nav" aria-label="Разделы" data-i18n-attr="aria-label:nav.label">
+        <a href="#friends" data-i18n="nav.friends">Герои</a>
+        <a href="#notes" data-i18n="nav.notes">Записки</a>
+        <a href="#end" data-i18n="nav.end">До завтра</a>
       </nav>
 
       <div class="tools">
-        <button class="btn btn--small btn--ghost tools__pet" type="button" data-pet>
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
-          <span data-i18n="pet">Обнять котика</span>
+        <button class="theme" type="button" id="themeToggle" aria-pressed="false" aria-label="Тёмная тема" data-i18n-attr="aria-label:theme.label">
+          <svg class="ico ico--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+          <svg class="ico ico--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
         </button>
-        <button class="switch" id="themeToggle" type="button" aria-pressed="false" data-i18n-attr="aria-label:theme.label" aria-label="Тёмная тема">
-          <span class="switch__track" aria-hidden="true">
-            <span class="switch__knob">
-              <svg class="switch__sun"><use href="#i-sun"/></svg>
-              <svg class="switch__moon"><use href="#i-moon"/></svg>
-            </span>
-          </span>
-        </button>
-        <div class="lang" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Язык">
-          <button type="button" data-lang="ru" lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
-          <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <div class="lang" role="group" aria-label="Язык" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
         </div>
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" data-i18n-attr="aria-label:menu.label" aria-label="Меню">
-          <svg class="menu-btn__open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
-          <svg class="menu-btn__close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="main">
     <!-- Первый экран -->
     <section class="hero wrap" id="top" aria-labelledby="heroTitle">
       <div class="hero__text">
-        <p class="badge"><span class="badge__dot" aria-hidden="true"></span><span data-i18n="hero.badge">Официальное заявление</span></p>
-        <h1 class="hero__title" id="heroTitle" lang="ru"><span class="hero__kazzak">KaZzak</span> <span class="hero__verb">моггает</span> <span class="hero__confused">confused</span></h1>
-        <p class="hero__lead" data-i18n="hero.lead">Новость подтверждена тремя свидетелями с подоконника: котом, зайчихой и мишкой. Спорить бесполезно — можно только поставить подпись.</p>
+        <p class="kicker" data-i18n="hero.kicker">Вечерняя история в картинках</p>
+        <h1 class="hero__title" id="heroTitle" data-i18n="hero.title">KaZzak моггает confused</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Рыжий кот KaZzak выглядит лучше всех, даже когда просто сидит у окна. Зайчик confused пытается понять, как это работает, а мишка Тедди всё проспал.</p>
+        <p class="gloss"><span class="gloss__word" data-i18n="gloss.word">моггать</span> — <span data-i18n="gloss.text">выглядеть круче всех без малейших усилий.</span></p>
         <div class="hero__actions">
-          <button class="btn btn--primary btn--big" type="button" id="confirmBtn">
-            <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-            <span data-i18n="hero.cta">Подтвердить новость</span>
+          <button class="btn btn--primary" type="button" id="lampBtn" aria-pressed="false" aria-controls="scene">
+            <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lamp"/></svg>
+            <span id="lampLabel">Зажечь лампу</span>
           </button>
-          <a class="btn btn--ghost btn--big" href="#witnesses">
-            <span data-i18n="hero.more">Кто свидетели</span>
+          <a class="link" href="#friends">
+            <span data-i18n="hero.meet">Познакомиться с героями</span>
             <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-down"/></svg>
           </a>
         </div>
-        <p class="hero__count" id="confirmCount" role="status" aria-live="polite">Подтверждений пока нет. Будь первым.</p>
       </div>
 
       <figure class="hero__figure">
-        <div class="scene" id="scene" role="group" data-i18n-attr="aria-label:scene.label" aria-label="Свидетели на подоконнике: кот Рыжий, зайчиха Пуговка и Тедди">
+        <div class="scene" id="scene">
           <div class="scene__bg" data-art="windowsill" aria-hidden="true"></div>
-          <button class="actor actor--pugovka" type="button" data-actor="pugovka" data-i18n-attr="aria-label:actor.pugovka" aria-label="Окликнуть Пуговку"><span class="actor__art" data-art="pugovka"></span></button>
-          <button class="actor actor--cat" type="button" data-actor="cat" data-i18n-attr="aria-label:actor.cat" aria-label="Погладить Рыжего"><span class="actor__art" data-art="cat"></span></button>
-          <button class="actor actor--teddy" type="button" data-actor="teddy" data-i18n-attr="aria-label:actor.teddy" aria-label="Разбудить Тедди"><span class="actor__art" data-art="teddy"></span></button>
-          <button class="actor actor--yarn" type="button" data-actor="yarn" data-i18n-attr="aria-label:actor.yarn" aria-label="Покатить клубок"><span class="actor__art" data-art="yarn"></span></button>
-          <span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
-          <p class="stamp" id="sceneStamp" aria-hidden="true" data-i18n="stamp">Подтверждено</p>
-          <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+          <span class="scene__yarn" data-art="yarn" aria-hidden="true"></span>
+          <button class="actor actor--confused" type="button" data-hero="confused" aria-label="Успокоить confused" data-i18n-attr="aria-label:act.confused">
+            <span class="art-slot" data-art="confused" data-hero-art="confused"></span>
+          </button>
+          <button class="actor actor--kazzak" type="button" data-hero="kazzak" aria-label="Погладить KaZzak" data-i18n-attr="aria-label:act.kazzak">
+            <span class="art-slot" data-art="kazzak" data-hero-art="kazzak"></span>
+          </button>
+          <button class="actor actor--teddy" type="button" data-hero="teddy" aria-label="Разбудить Тедди" data-i18n-attr="aria-label:act.teddy">
+            <span class="art-slot" data-art="teddy" data-hero-art="teddy"></span>
+          </button>
+          <div class="scene__light" aria-hidden="true"></div>
         </div>
-        <figcaption class="scene-cap">
-          <span class="scene-cap__live" aria-hidden="true"></span>
-          <span><strong data-i18n="now.label">Сейчас:</strong> <span id="nowText">Рыжий занял солнечный квадрат и не двигается.</span></span>
+        <figcaption class="caption">
+          <span class="caption__no" data-i18n="fig.no">Рис. 1</span>
+          <span id="sceneSay" role="status" aria-live="polite">Вечер на подоконнике. Героев можно нажимать — каждый ответит по-своему.</span>
         </figcaption>
-        <p class="scene-hint" data-i18n="scene.hint">Свидетелей можно нажимать — каждый отвечает по-своему.</p>
       </figure>
     </section>
 
-    <!-- Главные герои -->
-    <section class="section wrap" id="heroes" aria-labelledby="heroesTitle">
-      <header class="chapter reveal">
-        <p class="eyebrow"><span>01</span> <span data-i18n="he.eyebrow">Главные герои</span></p>
-        <h2 id="heroesTitle" data-i18n="he.title">KaZzak и confused можно погладить</h2>
-        <p class="chapter__lede" data-i18n="he.lede">А ещё поцеловать, обнять и похвалить. Каждый отвечает по-своему — и всё считается.</p>
-      </header>
-
-      <div class="duo reveal">
-        <article class="hcard hcard--kazzak" data-person="kazzak" aria-labelledby="name-kazzak">
-          <div class="hcard__top">
-            <div class="mono" aria-hidden="true">
-              <span class="mono__letter">K</span>
-              <svg class="mono__crown"><use href="#i-crown"/></svg>
-              <span class="mono__blush mono__blush--l"></span><span class="mono__blush mono__blush--r"></span>
-              <svg class="mono__kiss"><use href="#i-kiss"/></svg>
-            </div>
-            <div>
-              <p class="hcard__role" data-i18n="he.kazzak.role">Тот, кто моггает</p>
-              <h3 class="hcard__name" id="name-kazzak">KaZzak</h3>
-            </div>
-          </div>
-          <p class="hcard__say" role="status" aria-live="polite">KaZzak ждёт внимания, но виду не подаёт.</p>
-          <div class="hcard__actions">
-              <button class="chip" type="button" data-act="pet"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg><span data-i18n="act.pet">Погладить</span></button>
-              <button class="chip" type="button" data-act="kiss"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-kiss"/></svg><span data-i18n="act.kiss">Поцеловать</span></button>
-              <button class="chip" type="button" data-act="praise"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span data-i18n="act.praise">Похвалить</span></button>
-          </div>
-          <p class="hcard__stats"></p>
-        </article>
-        <article class="hcard hcard--confused" data-person="confused" aria-labelledby="name-confused">
-          <div class="hcard__top">
-            <div class="mono" aria-hidden="true">
-              <span class="mono__letter">c</span>
-              <span class="mono__q">?</span>
-              <span class="mono__blush mono__blush--l"></span><span class="mono__blush mono__blush--r"></span>
-              <svg class="mono__kiss"><use href="#i-kiss"/></svg>
-            </div>
-            <div>
-              <p class="hcard__role" data-i18n="he.confused.role">Тот, кого моггают</p>
-              <h3 class="hcard__name" id="name-confused">confused</h3>
-            </div>
-          </div>
-          <p class="hcard__say" role="status" aria-live="polite">confused немного растерянно смотрит. Самое время для нежностей.</p>
-          <div class="hcard__actions">
-              <button class="chip" type="button" data-act="pet"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg><span data-i18n="act.pet">Погладить</span></button>
-              <button class="chip" type="button" data-act="kiss"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-kiss"/></svg><span data-i18n="act.kiss">Поцеловать</span></button>
-              <button class="chip" type="button" data-act="hug"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hug"/></svg><span data-i18n="act.hug">Обнять</span></button>
-          </div>
-          <p class="hcard__stats"></p>
-        </article>
-      </div>
-
-      <div class="both reveal">
-        <button class="btn btn--primary btn--big" type="button" id="hugBoth">
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hug"/></svg>
-          <span data-i18n="act.both">Обнять обоих</span>
-        </button>
-        <p class="count" id="bothSay" role="status" aria-live="polite">Обнимашек на двоих пока не было.</p>
-      </div>
-    </section>
-
-    <!-- Свидетели -->
-    <section class="section wrap" id="witnesses" aria-labelledby="witnessesTitle">
-      <header class="chapter reveal">
-        <p class="eyebrow"><span>02</span> <span data-i18n="wi.eyebrow">Свидетели</span></p>
-        <h2 id="witnessesTitle" data-i18n="wi.title">Трое видели всё своими глазами</h2>
-        <p class="chapter__lede" data-i18n="wi.lede">Каждый дал показания. Нажми на портрет, чтобы задать свидетелю вопрос.</p>
-      </header>
-
-      <ul class="cast">
-        <li class="card card--cat reveal">
-          <button class="portrait" type="button" data-react="cat" data-i18n-attr="aria-label:actor.cat" aria-label="Погладить Рыжего">
-            <span class="portrait__art" data-art="cat"></span>
-            <span class="portrait__tag" aria-hidden="true">
-              <svg class="ico" focusable="false"><use href="#i-paw"/></svg>
-              <span data-i18n="card.cat.btn">Погладить</span>
-            </span>
-          </button>
-          <div class="card__body">
-            <p class="card__role" data-i18n="card.cat.role">Свидетель №1 · кот</p>
-            <h3 class="card__name" data-i18n="name.cat">Рыжий</h3>
-            <blockquote class="card__quote" data-i18n="card.cat.quote">«Видел лично. KaZzak даже не старался».</blockquote>
-            <dl class="facts">
-              <div><dt data-i18n="facts.whereM">Где был</dt><dd data-i18n="card.cat.where">в солнечном квадрате на подоконнике</dd></div>
-              <div><dt data-i18n="facts.sign">Примета</dt><dd data-i18n="card.cat.sign">надорванное ухо и зелёный платок</dd></div>
-            </dl>
-            <p class="card__say" role="status" aria-live="polite"></p>
-          </div>
-        </li>
-
-        <li class="card card--pugovka reveal">
-          <button class="portrait" type="button" data-react="pugovka" data-i18n-attr="aria-label:actor.pugovka" aria-label="Окликнуть Пуговку">
-            <span class="portrait__art" data-art="pugovka"></span>
-            <span class="portrait__tag" aria-hidden="true">
-              <svg class="ico" focusable="false"><use href="#i-note"/></svg>
-              <span data-i18n="card.pugovka.btn">Окликнуть</span>
-            </span>
-          </button>
-          <div class="card__body">
-            <p class="card__role" data-i18n="card.pugovka.role">Свидетель №2 · зайчиха</p>
-            <h3 class="card__name" data-i18n="name.pugovka">Пуговка</h3>
-            <blockquote class="card__quote" data-i18n="card.pugovka.quote">«Записала в список: KaZzak моггает confused. Пункт выполнен».</blockquote>
-            <dl class="facts">
-              <div><dt data-i18n="facts.whereF">Где была</dt><dd data-i18n="card.pugovka.where">у кружки, с планшетом и карандашом</dd></div>
-              <div><dt data-i18n="facts.sign">Примета</dt><dd data-i18n="card.pugovka.sign">жёлтый сарафан с одной большой пуговицей</dd></div>
-            </dl>
-            <p class="card__say" role="status" aria-live="polite"></p>
-          </div>
-        </li>
-
-        <li class="card card--teddy reveal">
-          <button class="portrait" type="button" data-react="teddy" data-i18n-attr="aria-label:actor.teddy" aria-label="Разбудить Тедди">
-            <span class="portrait__art" data-art="teddy"></span>
-            <span class="portrait__tag" aria-hidden="true">
-              <svg class="ico" focusable="false"><use href="#i-moon"/></svg>
-              <span data-i18n="card.teddy.btn">Разбудить</span>
-            </span>
-          </button>
-          <div class="card__body">
-            <p class="card__role" data-i18n="card.teddy.role">Свидетель №3 · мишка</p>
-            <h3 class="card__name" data-i18n="name.teddy">Тедди</h3>
-            <blockquote class="card__quote" data-i18n="card.teddy.quote">«Проснулся ради такого. Подтверждаю и сплю дальше».</blockquote>
-            <dl class="facts">
-              <div><dt data-i18n="facts.whereM">Где был</dt><dd data-i18n="card.teddy.where">на жёлтой подушке, почти спал</dd></div>
-              <div><dt data-i18n="facts.sign">Примета</dt><dd data-i18n="card.teddy.sign">розовая бабочка и заплатка-сердечко</dd></div>
-            </dl>
-            <p class="card__say" role="status" aria-live="polite"></p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Уровень милоты -->
-    <section class="band" id="cute" aria-labelledby="cuteTitle">
-      <div class="section wrap">
-        <header class="chapter reveal">
-          <p class="eyebrow"><span>03</span> <span data-i18n="cu.eyebrow">Уровень милоты</span></p>
-          <h2 id="cuteTitle" data-i18n="cu.title">Насколько это мило?</h2>
-          <p class="chapter__lede" data-i18n="cu.lede">Милометр измеряет новость «KaZzak моггает confused». Прибор честный, но слегка влюблённый.</p>
+    <!-- Герои -->
+    <section class="section" id="friends" aria-labelledby="friendsTitle">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker"><span class="kicker__no">I</span> <span data-i18n="fr.kicker">Герои</span></p>
+          <h2 id="friendsTitle" data-i18n="fr.title">Кто живёт на подоконнике</h2>
+          <p class="section__lede" data-i18n="fr.lede">Трое друзей, у каждого свой характер. Нажмите кнопку под героем — он отзовётся.</p>
         </header>
 
-        <div class="bento reveal">
-          <div class="tile tile--meter">
-            <div class="meter-read">
-              <span class="meter-read__value" id="meterValue">0%</span>
-              <span class="meter-read__level" id="meterLevel">ещё не измеряли</span>
-            </div>
-            <div class="meter" id="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="cuteTitle">
-              <div class="meter__track"><div class="meter__fill" id="meterFill"></div></div>
-              <ol class="meter__scale" aria-hidden="true">
-                <li data-i18n="lv.0">мило</li>
-                <li data-i18n="lv.1">очень мило</li>
-                <li data-i18n="lv.2">опасно мило</li>
-                <li data-i18n="lv.3">зашкаливает</li>
-              </ol>
-            </div>
-            <div class="meter-actions">
-              <button class="btn btn--primary btn--big" id="meterBtn" type="button">
-                <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg>
-                <span id="meterLabel">Измерить милоту</span>
-              </button>
-            </div>
-            <p class="verdict" id="verdict" role="status" aria-live="polite">Нажми «Измерить милоту», и прибор покажет результат.</p>
+        <article class="hero-card hero-card--lead" aria-labelledby="name-kazzak">
+          <div class="portrait portrait--kazzak">
+            <span class="art-slot" data-art="kazzak" data-hero-art="kazzak" role="img" aria-label="KaZzak — рыжий кот в зелёном платке" data-i18n-attr="aria-label:alt.kazzak"></span>
           </div>
+          <div class="hero-card__body">
+            <p class="role" data-i18n="kz.role">Главный герой</p>
+            <h3 class="name" id="name-kazzak">KaZzak</h3>
+            <p class="trait" data-i18n="kz.trait">Рыжий кот, который моггает без малейших усилий. Садится в самое тёплое место и смотрит так, будто уже всё решил.</p>
+            <dl class="facts">
+              <div><dt data-i18n="f.mark">Примета</dt><dd data-i18n="kz.mark">Надорванное ухо — память о споре с голубем</dd></div>
+              <div><dt data-i18n="f.wears">Носит</dt><dd data-i18n="kz.wears">Зелёный платок в жёлтый горошек</dd></div>
+              <div><dt data-i18n="f.loves">Любит</dt><dd data-i18n="kz.loves">Лампу, тёплый подоконник и когда им восхищаются</dd></div>
+            </dl>
+            <div class="act">
+              <button class="btn btn--line" type="button" data-hero="kazzak" data-i18n="btn.kazzak">Погладить KaZzak</button>
+              <p class="reply" data-reply="kazzak" role="status" aria-live="polite">KaZzak делает вид, что ничего не ждёт.</p>
+            </div>
+          </div>
+        </article>
 
-          <div class="tile tile--stat">
-            <span class="stat__num">3</span>
-            <span class="stat__label" data-i18n="st.witnesses">свидетеля подтвердили</span>
-          </div>
-          <div class="tile tile--stat tile--accent">
-            <span class="stat__num" id="statConfirm">0</span>
-            <span class="stat__label" data-i18n="st.confirm">подтверждений от гостей</span>
-          </div>
-          <div class="tile tile--stat">
-            <span class="stat__num">0</span>
-            <span class="stat__label" data-i18n="st.doubts">сомнений</span>
-          </div>
+        <div class="pair">
+          <article class="hero-card" aria-labelledby="name-confused">
+            <div class="portrait portrait--confused">
+              <span class="art-slot" data-art="confused" data-hero-art="confused" role="img" aria-label="confused — зайчик с планшетом и вопросами над головой" data-i18n-attr="aria-label:alt.confused"></span>
+            </div>
+            <div class="hero-card__body">
+              <p class="role" data-i18n="cf.role">Лучший друг</p>
+              <h3 class="name" id="name-confused">confused</h3>
+              <p class="trait" data-i18n="cf.trait">Зайчик, которого KaZzak моггает каждый день. Он не обижается, а записывает вопросы: вдруг однажды поймёт, как это работает.</p>
+              <dl class="facts">
+                <div><dt data-i18n="f.mark">Примета</dt><dd data-i18n="cf.mark">Одно ухо загнуто, на нём пластырь</dd></div>
+                <div><dt data-i18n="f.wears">Носит</dt><dd data-i18n="cf.wears">Жёлтый комбинезон с большой пуговицей</dd></div>
+                <div><dt data-i18n="f.carries">С собой</dt><dd data-i18n="cf.carries">Планшет со списком вопросов и карандаш за ухом</dd></div>
+              </dl>
+              <div class="act">
+                <button class="btn btn--line" type="button" data-hero="confused" data-i18n="btn.confused">Успокоить confused</button>
+                <p class="reply" data-reply="confused" role="status" aria-live="polite">У confused снова вопросы. Их видно прямо над головой.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero-card" aria-labelledby="name-teddy">
+            <div class="portrait portrait--teddy">
+              <span class="art-slot" data-art="teddy" data-hero-art="teddy" role="img" aria-label="Тедди — плюшевый мишка с розовой бабочкой" data-i18n-attr="aria-label:alt.teddy"></span>
+            </div>
+            <div class="hero-card__body">
+              <p class="role" data-i18n="td.role">Сосед по подоконнику</p>
+              <h3 class="name" id="name-teddy" data-i18n="td.name">Тедди</h3>
+              <p class="trait" data-i18n="td.trait">Плюшевый мишка. Всё самое интересное случается, пока он спит. Просыпается ради чая и хороших новостей.</p>
+              <dl class="facts">
+                <div><dt data-i18n="f.mark">Примета</dt><dd data-i18n="td.mark">Заплатка-сердечко на животе</dd></div>
+                <div><dt data-i18n="f.wears">Носит</dt><dd data-i18n="td.wears">Розовую бабочку</dd></div>
+                <div><dt data-i18n="f.place">Место</dt><dd data-i18n="td.place">Жёлтая подушка у окна</dd></div>
+              </dl>
+              <div class="act">
+                <button class="btn btn--line" type="button" data-hero="teddy" data-i18n="btn.teddy">Разбудить Тедди</button>
+                <p class="reply" data-reply="teddy" role="status" aria-live="polite">Тедди спит и чему-то улыбается.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Записки -->
-    <section class="section wrap" id="notes" aria-labelledby="notesTitle">
-      <header class="chapter reveal">
-        <p class="eyebrow"><span>04</span> <span data-i18n="no.eyebrow">Записки</span></p>
-        <h2 id="notesTitle" data-i18n="no.title">Тёплое слово от свидетелей</h2>
-        <p class="chapter__lede" data-i18n="no.lede">Каждый раз — новая записка. Повторов подряд не бывает.</p>
-      </header>
+    <section class="section section--tint" id="notes" aria-labelledby="notesTitle">
+      <div class="wrap notes">
+        <header class="section__head notes__head">
+          <p class="kicker"><span class="kicker__no">II</span> <span data-i18n="no.kicker">Записки</span></p>
+          <h2 id="notesTitle" data-i18n="no.title">Записки на полях</h2>
+          <p class="section__lede" data-i18n="no.lede">Друзья оставляют друг другу записки и складывают их в стопку у окна. Возьмите верхнюю.</p>
+          <div class="notes__actions">
+            <button class="btn btn--primary" type="button" id="noteBtn" aria-controls="note" data-i18n="no.btn">Взять записку</button>
+            <p class="count" id="noteCount" role="status" aria-live="polite">Стопка пока нетронута.</p>
+          </div>
+        </header>
 
-      <div class="notes reveal">
-        <article class="note" id="note" aria-live="polite" aria-atomic="true">
-          <header class="note__head">
-            <span class="avatar avatar--box" id="noteAvatar" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-note"/></svg></span>
-            <span class="note__from"><span class="note__label" data-i18n="no.from">От кого</span> <strong id="noteAuthor">Ящик для записок</strong></span>
-            <span class="note__no" id="noteNo">№ —</span>
-          </header>
-          <p class="note__text" id="noteText">Здесь появится записка. Нажми «Получить записку».</p>
+        <article class="note" id="note">
+          <p class="note__text" id="noteText">Здесь появится записка от одного из друзей.</p>
+          <footer class="note__from" id="noteFrom" hidden>
+            <span class="note__avatar" id="noteAvatar" aria-hidden="true"></span>
+            <span id="noteAuthor"></span>
+          </footer>
         </article>
-
-        <div class="notes__side">
-          <button class="btn btn--primary btn--big" id="noteBtn" type="button">
-            <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-note"/></svg>
-            <span data-i18n="no.btn">Получить записку</span>
-          </button>
-          <p class="count" id="noteCount" role="status">Прочитано: 0 из 18</p>
-          <ul class="writers">
-            <li><span class="avatar avatar--cat" aria-hidden="true"><span data-art="cat"></span></span><span><strong data-i18n="name.cat">Рыжий</strong> <span data-i18n="no.w.cat">коротко и по делу</span></span></li>
-            <li><span class="avatar avatar--pugovka" aria-hidden="true"><span data-art="pugovka"></span></span><span><strong data-i18n="name.pugovka">Пуговка</strong> <span data-i18n="no.w.pugovka">списками и с заботой</span></span></li>
-            <li><span class="avatar avatar--teddy" aria-hidden="true"><span data-art="teddy"></span></span><span><strong data-i18n="name.teddy">Тедди</strong> <span data-i18n="no.w.teddy">сонно, но мудро</span></span></li>
-          </ul>
-        </div>
       </div>
     </section>
 
     <!-- Финал -->
-    <section class="section wrap" id="final" aria-labelledby="finalTitle">
-      <div class="final reveal">
-        <div class="final__text">
-          <p class="eyebrow eyebrow--on-dark"><span>05</span> <span data-i18n="fi.eyebrow">Финал</span></p>
-          <h2 id="finalTitle" data-i18n="fi.title">Пусть так будет всегда</h2>
-          <p class="final__wish" data-i18n="fi.wish">Пусть у KaZzak всё получается без усилий, а у confused будет хороший день, тёплый чай и кто-нибудь рядом. Свидетели расходятся по подушкам.</p>
-          <div class="final__actions">
-            <button class="btn btn--light btn--big" id="pawBtn" type="button">
-              <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
-              <span data-i18n="fi.btn">Поставить лапку</span>
-            </button>
-            <p class="count count--on-dark" id="pawCount" role="status">Пока ни одной лапки.</p>
-          </div>
+    <section class="section end" id="end" aria-labelledby="endTitle">
+      <div class="wrap end__in">
+        <div class="end__art" aria-hidden="true">
+          <span class="art-slot" data-art="kazzak" data-hero-art="kazzak"></span>
         </div>
-        <div class="final__art" aria-hidden="true">
-          <span class="final__cat" data-art="cat"></span>
-          <div class="paws" id="paws"></div>
+        <div class="end__text">
+          <p class="kicker"><span class="kicker__no">III</span> <span data-i18n="end.kicker">До завтра</span></p>
+          <h2 class="visually-hidden" id="endTitle" data-i18n="end.title">Слово KaZzak на прощание</h2>
+          <blockquote class="end__quote">
+            <p data-i18n="end.quote">Лампу оставлю включённой. Приходите ещё — я буду здесь и буду выглядеть отлично.</p>
+          </blockquote>
+          <p class="end__sign">— KaZzak</p>
+          <a class="link" href="#top">
+            <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-up"/></svg>
+            <span data-i18n="end.top">Наверх</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__in">
-      <p><strong>KaZzak моггает confused</strong> · <span data-i18n="ft.line">нарисовано вручную, без картинок из интернета.</span></p>
-      <a class="link" href="#top" data-i18n="ft.top">Наверх</a>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p data-i18n="foot.title">KaZzak моггает confused</p>
+      <p data-i18n="foot.line">Маленькая история на одной странице. Все иллюстрации нарисованы для этого сайта.</p>
     </div>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
