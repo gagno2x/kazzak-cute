@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '5'; // меняйте вместе с ?v= в index.html, чтобы браузер не смешивал старые и новые файлы
+  const VERSION = '6'; // меняйте вместе с ?v= в index.html, чтобы браузер не смешивал старые и новые файлы
   const root = document.documentElement;
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
@@ -28,9 +28,8 @@
       'theme.label': 'Тёмная тема',
       'lang.label': 'Язык',
 
-      'hero.kicker': 'Вечерняя история в картинках',
       'hero.title': 'KaZzak моггает confused',
-      'hero.lead': 'Рыжий кот KaZzak выглядит лучше всех, даже когда просто сидит у окна. Зайчик confused пытается понять, как это работает, а мишка Тедди всё проспал.',
+      'hero.lead': 'Вечерняя история в картинках. Рыжий кот KaZzak выглядит лучше всех, даже когда просто сидит у окна. Зайчик confused пытается понять, как это работает, а мишка Тедди всё проспал.',
       'gloss.word': 'моггать',
       'gloss.text': 'выглядеть круче всех без малейших усилий.',
       'lamp.on': 'Зажечь лампу',
@@ -48,7 +47,6 @@
       'alt.confused': 'confused — зайчик с планшетом и вопросами над головой',
       'alt.teddy': 'Тедди — плюшевый мишка с розовой бабочкой',
 
-      'fr.kicker': 'Герои',
       'fr.title': 'Кто живёт на подоконнике',
       'fr.lede': 'Трое друзей, у каждого свой характер. Нажмите кнопку под героем — он отзовётся.',
       'f.mark': 'Примета',
@@ -82,7 +80,6 @@
       'btn.teddy': 'Разбудить Тедди',
       'idle.teddy': 'Тедди спит и чему-то улыбается.',
 
-      'no.kicker': 'Записки',
       'no.title': 'Записки на полях',
       'no.lede': 'Друзья оставляют друг другу записки и складывают их в стопку у окна. Возьмите верхнюю.',
       'no.btn': 'Взять записку',
@@ -93,8 +90,7 @@
       'no.empty': 'Здесь появится записка от одного из друзей.',
       'no.from': 'Записку оставил {name}',
 
-      'end.kicker': 'До завтра',
-      'end.title': 'Слово KaZzak на прощание',
+      'end.title': 'До завтра',
       'end.quote': 'Лампу оставлю включённой. Приходите ещё — я буду здесь и буду выглядеть отлично.',
       'end.top': 'Наверх',
       'foot.title': 'KaZzak моггает confused',
@@ -149,9 +145,8 @@
       'theme.label': 'Dark theme',
       'lang.label': 'Language',
 
-      'hero.kicker': 'An evening story in pictures',
       'hero.title': 'KaZzak mogs confused',
-      'hero.lead': 'KaZzak the ginger cat looks better than everyone, even when he just sits by the window. confused the bunny is trying to work out how he does it, and Teddy the bear slept through all of it.',
+      'hero.lead': 'An evening story in pictures. KaZzak the ginger cat looks better than everyone, even when he just sits by the window. confused the bunny is trying to work out how he does it, and Teddy the bear slept through all of it.',
       'gloss.word': 'to mog',
       'gloss.text': 'to look better than everyone without even trying.',
       'lamp.on': 'Turn on the lamp',
@@ -169,7 +164,6 @@
       'alt.confused': 'confused, a bunny with a clipboard and question marks above his head',
       'alt.teddy': 'Teddy, a teddy bear with a pink bow tie',
 
-      'fr.kicker': 'Characters',
       'fr.title': 'Who lives on the windowsill',
       'fr.lede': 'Three friends, each with a character of their own. Press the button under a character and they will respond.',
       'f.mark': 'Sign',
@@ -203,7 +197,6 @@
       'btn.teddy': 'Wake Teddy',
       'idle.teddy': 'Teddy is asleep and smiling at something.',
 
-      'no.kicker': 'Notes',
       'no.title': 'Notes in the margins',
       'no.lede': 'The friends leave notes for each other and keep them in a pile by the window. Take the top one.',
       'no.btn': 'Take a note',
@@ -214,8 +207,7 @@
       'no.empty': 'A note from one of the friends will appear here.',
       'no.from': 'Left by {name}',
 
-      'end.kicker': 'Good night',
-      'end.title': 'A parting word from KaZzak',
+      'end.title': 'Good night',
       'end.quote': 'I’ll leave the lamp on. Come back soon — I’ll be right here, looking great.',
       'end.top': 'Back to top',
       'foot.title': 'KaZzak mogs confused',
